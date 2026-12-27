@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frutiger Aero — Discord mock preview</title>
+<link rel="stylesheet" href="aero.theme.css">
+<style>
+  /* ========================================================================
+     MOCK ONLY — layout of a fake Discord window so the theme's real class
+     prefixes (sidebar_pog62O, guilds_pog62O, chatContent_z_gUBg,
+     membersWrap_86es0b, panels_pog62O, channelTextArea_z_gUBg, button
+     lookFilled/colorBrand, numberBadge_lMvXrQ, role=tooltip, pre, code.inline)
+     have something to paint. None of this is part of the shipped theme.
+     ======================================================================== */
+  html, body { height: 100%; margin: 0; }
+  * { box-sizing: border-box; }
+  body { overflow: hidden; color: var(--text-normal); font-family: var(--font-primary); font-size: 14px; line-height: 1.35; }
+  #app-mount { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
+
+  /* --- left column: server rail + channel list + user panel -------------- */
+  .sidebar_pog62O { display: flex; height: 100%; width: 312px; flex: 0 0 312px; }
+  .guilds_pog62O { width: 72px; flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; }
+  .server-icon { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+                 font-weight: 700; color: #fff; font-size: 16px; border: 0; padding: 0;
+                 background: linear-gradient(160deg, #8fe6ff 0%, #22a7ef 48%, #0a6fb4 100%);
+                 box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 5px rgba(0,60,110,.30); }
+  .server-icon.home { border-radius: 50%; background: linear-gradient(160deg, #c8f5ff, #55c2f5 55%, #1b8ed6); }
+  .server-icon.alt { background: linear-gradient(160deg, #c6f58a 0%, #4fc45a 50%, #1f8a3c 100%); }
+  .listItem_rwEpIL { display: flex; justify-content: center; }
+  .listItemWrapper_tQErD4 { display: flex; }
+  /* real guild-rail icon DOM: BlobMask wrapper (circleIconButton_) > GuildIcon
+     (wrapper_JJ-hgR) > childWrapper_JJ-hgR (letter) or img.icon_JJ-hgR (image).
+     Stock CSS gives these 40x40 boxes with no border-radius. */
+  .circleIconButton_1czW-w { width: 40px; height: 40px; align-items: center; display: flex; justify-content: center; cursor: pointer; }
+  .wrapper_JJ-hgR { width: 40px; height: 40px; align-items: center; display: flex; justify-content: center; }
+  .childWrapper_JJ-hgR { width: 40px; height: 40px; align-items: center; display: flex; justify-content: center;
+                         font-weight: 600; line-height: 1.2em; color: var(--text-default); }
+  .childWrapperNoHoverBg_JJ-hgR { background-color: var(--background-mod-subtle); }
+  .wrapper_JJ-hgR.selected_JJ-hgR .childWrapper_JJ-hgR { background-color: var(--brand-500, #0a9fe8); color: #ffffff; }
+  .icon_JJ-hgR { display: block; width: 40px; height: 40px; object-fit: cover; }
+
+  .channel-list { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding: 8px; }
+  .server-header { padding: 6px 8px 10px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 8px; }
+  .server-header b { display: block; font-size: 15px; color: var(--header-primary); }
+  .server-header small { color: var(--text-muted); font-size: 11px; }
+  .section-label { padding: 8px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+                   text-transform: uppercase; color: var(--text-muted); }
+
+  .channel_SeV6PM { display: flex; align-items: center; gap: 6px; padding: 6px 10px; margin-bottom: 2px;
+                    border-radius: 10px; color: var(--channels-default); cursor: pointer; }
+  .channel_SeV6PM:hover { background: var(--background-modifier-hover); }
+  .channel_SeV6PM .hash { opacity: .7; font-weight: 600; }
+  .channel_SeV6PM .badge { margin-left: auto; font-size: 12px; line-height: 16px; padding: 0 5px; }
+
+  .spacer { flex: 1 1 auto; }
+
+  .panels_pog62O { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+                   padding: 8px 10px; border-radius: 12px;
+                   background-color: var(--background-base-low); border: 1px solid var(--border-subtle); }
+  .me { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .avatar-wrap { position: relative; flex: 0 0 auto; display: inline-flex; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; flex: 0 0 32px;
+            background: radial-gradient(circle at 30% 25%, #d9f6ff 0 12%, transparent 13%),
+                        linear-gradient(160deg, #8fe6ff, #2aa9ee 55%, #0b74bd); }
+  .status-wrap { position: absolute; right: -3px; bottom: -3px; width: 13px; height: 13px; border-radius: 50%;
+                 overflow: hidden; display: block; background: transparent; }
+  .status-wrap .status_PlwcO5 { display: block; width: 100%; height: 100%; border-radius: 50%; }
+  .me b { display: block; font-size: 13px; color: var(--header-primary); }
+  .me small { color: var(--text-muted); font-size: 11px; }
+  .panel-icons { display: flex; gap: 8px; color: var(--interactive-icon-default); font-size: 16px; }
+
+  /* --- chat ------------------------------------------------------------- */
+  .chat-wrap { flex: 1 1 auto; min-width: 0; display: flex; }
+  .chatContent_z_gUBg { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .chat-header { display: flex; align-items: baseline; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
+  .chat-header b { color: var(--header-primary); font-size: 16px; }
+  .chat-header .topic { color: var(--text-muted); font-size: 12px; margin-left: 8px; }
+  .messages { flex: 1 1 auto; overflow: auto; padding: 16px; }
+  .message { display: flex; gap: 12px; padding: 8px 4px; }
+  .message.hover { background: var(--background-message-hover); }
+  .message .avatar { width: 40px; height: 40px; flex: 0 0 40px; }
+  .message .avatar-wrap { position: relative; flex: 0 0 40px; display: inline-flex; }
+  .member_86es0b .avatar-wrap { flex: 0 0 28px; }
+  .member_86es0b .status-wrap { width: 11px; height: 11px; }
+  .message .body { min-width: 0; flex: 1 1 auto; }
+  .msg-head { display: flex; align-items: baseline; gap: 8px; }
+  .msg-head b { color: var(--text-strong); }
+  .msg-head time { color: var(--text-muted); font-size: 11px; }
+  .msg-text { color: var(--text-normal); }
+  .link { color: var(--text-link); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+
+  pre { margin: 8px 0; padding: 12px 14px; overflow: auto; font-family: var(--font-code); font-size: 13px; line-height: 1.45; }
+  .tok-key { color: #7fd4ff; } .tok-str { color: #a8f0b0; } .tok-com { color: #8fb2c9; } .tok-num { color: #ffd27f; }
+  code.inline { padding: 1px 5px; font-size: 90%; }
+
+  .channelBottomBarArea_z_gUBg { padding: 0 16px 14px; display: flex; align-items: flex-end; gap: 10px; }
+  .channelTextArea_z_gUBg { flex: 1 1 auto; min-width: 0; border-radius: 12px; padding: 10px 14px;
+                           background: var(--background-gradient-highest, var(--chat-background-default));
+                           border: 1px solid var(--border-subtle); box-shadow: inset 0 1px 0 rgba(255,255,255,.55); }
+  .channelTextArea_z_gUBg textarea { width: 100%; border: 0; outline: 0; resize: none; background: transparent;
+                                     color: var(--input-text-default); font: inherit; }
+  .channelTextArea_z_gUBg textarea::placeholder { color: var(--input-placeholder-text); }
+
+  button { cursor: pointer; font: inherit; }
+  .button_9OQtot { border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; font-size: 14px; }
+
+  /* --- member list ------------------------------------------------------ */
+  .membersWrap_86es0b { width: 260px; flex: 0 0 260px; height: 100%; display: flex; }
+  .container_86es0b { flex: 1 1 auto; height: 100%; display: flex; flex-direction: column;
+                      background: var(--background-gradient-chat, var(--custom-channel-members-bg)); }
+  .members_86es0b { flex: 1 1 auto; overflow: auto; padding: 8px 8px 12px; }
+  .membersGroup_86es0b { padding: 14px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+                         text-transform: uppercase; color: var(--text-muted); }
+  .member_86es0b { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; }
+  .member_86es0b:hover { background: var(--background-modifier-hover); }
+  .member_86es0b .avatar { width: 28px; height: 28px; flex: 0 0 28px; }
+  .member_86es0b .avatar.away { filter: saturate(.6) brightness(.92); }
+  .member-name { color: var(--text-normal); font-size: 13px; }
+  .member-name.role { color: #0b6f9f; font-weight: 600; }
+
+  /* --- voice message pill (real live classes from chunk 967062) --------- */
+  .voice-pill { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-top: 6px; max-width: 440px; }
+  .playButtonContainer_seLrDE { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center;
+                                justify-content: center; flex: 0 0 32px; color: #fff; font-size: 12px;
+                                background: linear-gradient(150deg, #36b9f6, #0a9fe8); }
+  .waveform_seLrDE { display: flex; align-items: center; gap: 2px; flex: 1 1 auto; min-width: 0; height: 30px; }
+  .waveform_seLrDE i { display: block; width: 2px; border-radius: 2px; background: currentColor; }
+  .duration_seLrDE { font-size: 12px; flex: 0 0 auto; }
+
+  /* --- profile popout shell (geometry only; theme paints glass + cards) -- */
+  #profile-popout { position: fixed; right: 272px; top: 54px; width: 268px; padding: 12px; z-index: 30;
+                    display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  #profile-popout > div { padding: 8px 10px; }
+  #profile-popout .pop-head { display: flex; align-items: center; gap: 8px; padding: 2px 2px 8px; }
+  #profile-popout .pop-head .avatar { width: 40px; height: 40px; flex: 0 0 40px; }
+  #profile-popout .pop-head b { display: block; }
+  #profile-popout .pop-head small { color: var(--text-muted); font-size: 11px; }
+
+  /* --- floating bits ---------------------------------------------------- */
+  .mock-tooltip { position: fixed; right: 272px; top: 420px; padding: 8px 12px; border-radius: 8px; font-size: 12px;
+                  background: var(--background-floating); color: var(--text-normal); }
+  .mock-caption { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 6px 12px;
+                  border-radius: 999px; font-size: 12px; background: var(--background-floating); color: var(--text-muted);
+                  box-shadow: 0 4px 16px rgba(0,60,110,.25); }
+</style>
+</head>
+<body>
+<div id="app-mount">
+
+  <!-- left column: rail + channel list + panel -->
+  <div class="sidebar_pog62O">
+    <div class="guilds_pog62O">
+      <div class="listItem_rwEpIL"><div class="listItemWrapper_tQErD4">
+        <button class="server-icon home circleIconButton_1czW-w" title="Home">V</button></div></div>
+      <div class="listItem_rwEpIL"><div class="listItemWrapper_tQErD4 selected_tQErD4">
+        <div class="circleIconButton_1czW-w wrapper_hqZPsU" title="Aero Lounge">
+          <div class="wrapper_JJ-hgR selected_JJ-hgR">
+            <div class="childWrapper_JJ-hgR childWrapperNoHoverBg_JJ-hgR acronym_JJ-hgR" style="font-size:16px">A</div>
+          </div>
+        </div></div></div>
+      <div class="listItem_rwEpIL"><div class="listItemWrapper_tQErD4">
+        <div class="circleIconButton_1czW-w wrapper_hqZPsU" title="Bubbles">
+          <div class="wrapper_JJ-hgR">
+            <img class="icon_JJ-hgR" alt=" " width="40" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MCcgaGVpZ2h0PSc0MCc+PHJlY3Qgd2lkdGg9JzQwJyBoZWlnaHQ9JzQwJyBmaWxsPScjMGQ4NGM0Jy8+PGNpcmNsZSBjeD0nMTInIGN5PScyMCcgcj0nOCcgZmlsbD0nI2ZmZmZmZicvPjxjaXJjbGUgY3g9JzI3JyBjeT0nMTQnIHI9JzUnIGZpbGw9JyNjOGY1ZmYnLz48Y2lyY2xlIGN4PScyOCcgY3k9JzI3JyByPSc2JyBmaWxsPScjZmZmZmZmJyBvcGFjaXR5PScwLjc1Jy8+PHJlY3QgeD0nMCcgeT0nMCcgd2lkdGg9JzQwJyBoZWlnaHQ9JzQwJyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmZmZmYnIHN0cm9rZS13aWR0aD0nMycvPjwvc3ZnPg==">
+          </div>
+        </div></div></div>
+    </div>
+
+    <div class="channel-list sidebarList_pog62O">
+      <div class="server-header">
+        <b>Aero Lounge</b>
+        <small>3 members online</small>
+      </div>
+      <div class="section-label">Text channels</div>
+
+      <div class="channel_SeV6PM" data-list-item-id="channels___general"><span class="hash">#</span> general</div>
+      <div class="channel_SeV6PM selected_ybUK7Z" data-list-item-id="channels___frutiger-aero">
+        <span class="hash">#</span> frutiger-aero
+        <span class="numberBadge_lMvXrQ base_lMvXrQ badge">3</span>
+      </div>
+      <div class="channel_SeV6PM" data-list-item-id="channels___screenshots"><span class="hash">#</span> screenshots</div>
+      <div class="channel_SeV6PM" data-list-item-id="channels___music"><span class="hash">#</span> music</div>
+
+      <div class="spacer"></div>
+
+      <div class="panels_pog62O">
+        <div class="me">
+          <div class="avatar-wrap">
+            <div class="avatar avatar_pog62O"></div>
+            <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#23bf60"></span></span>
+          </div>
+          <div>
+            <b>v</b>
+            <small>online</small>
+          </div>
+        </div>
+        <div class="panel-icons">
+          <span title="Voice">🎧</span>
+          <span title="Mic">🎙</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- chat + members -->
+  <div class="chat-wrap">
+    <div class="chatContent_z_gUBg">
+      <div class="chat-header">
+        <span class="hash">#</span><b>frutiger-aero</b>
+        <span class="topic">Glass, sky, hills and bubbles — post the cleanest 2007 vibes.</span>
+      </div>
+
+      <div class="messages">
+        <div class="message cozy_oITdBA wrapper_oITdBA">
+          <div class="avatar-wrap">
+            <div class="avatar avatar_oITdBA"></div>
+            <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#23bf60"></span></span>
+          </div>
+          <div class="body">
+            <div class="msg-head"><b>loom</b><time>Today at 14:02</time></div>
+            <div class="msg-text messageContent_2i8Bfm">
+              sky gradient, frosted panes, green hills at the bottom — <span class="wrapper_NDaLCQ">@v</span>
+              this is the <code class="inline">#app-mount</code> layer doing all of it with
+              <a class="link" href="#">pure CSS gradients</a>.
+            </div>
+          </div>
+        </div>
+
+        <div class="message cozy_oITdBA wrapper_oITdBA mentioned_oITdBA">
+          <div class="avatar-wrap">
+            <div class="avatar avatar_oITdBA"></div>
+            <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#f0a92e"></span></span>
+          </div>
+          <div class="body">
+            <div class="msg-head"><b>hill</b><time>Today at 14:03</time></div>
+            <div class="msg-text messageContent_2i8Bfm">glass density lives in five custom properties:</div>
+<pre><code><span class="tok-com">/* aero.theme.css */</span>
+<span class="tok-key">:root</span> {
+  <span class="tok-key">--aero-glass-chat</span>:  <span class="tok-num">rgba</span>(<span class="tok-num">244</span>, <span class="tok-num">252</span>, <span class="tok-num">255</span>, <span class="tok-num">0.78</span>);
+  <span class="tok-key">--aero-glass-panel</span>: <span class="tok-num">rgba</span>(<span class="tok-num">222</span>, <span class="tok-num">244</span>, <span class="tok-num">255</span>, <span class="tok-num">0.64</span>);
+  <span class="tok-key">--aero-glass-rail</span>:  <span class="tok-num">rgba</span>(<span class="tok-num">178</span>, <span class="tok-num">226</span>, <span class="tok-num">250</span>, <span class="tok-num">0.52</span>);
+  <span class="tok-key">--aero-glass-float</span>: <span class="tok-num">rgba</span>(<span class="tok-num">248</span>, <span class="tok-num">253</span>, <span class="tok-num">255</span>, <span class="tok-num">0.93</span>);
+  <span class="tok-key">--aero-glass-input</span>: <span class="tok-num">rgba</span>(<span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">0.86</span>);
+}</code></pre>
+            <div class="msg-text messageContent_2i8Bfm">raise <span class="wrapper_NDaLCQ">#1</span> or <span class="wrapper_NDaLCQ">#2</span> toward 1.0 if the vista shows through too hard.</div>
+          </div>
+        </div>
+
+        <div class="message cozy_oITdBA wrapper_oITdBA hover">
+          <div class="avatar-wrap">
+            <div class="avatar avatar_oITdBA"></div>
+            <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#8fb3c6"></span></span>
+          </div>
+          <div class="body">
+            <div class="msg-head"><b>bubble</b><time>Today at 14:07</time></div>
+            <div class="msg-text messageContent_2i8Bfm">selected channel pill, glossy send button, frosted member list — all in the preview pane.</div>
+          </div>
+        </div>
+
+        <div class="message cozy_oITdBA wrapper_oITdBA">
+          <div class="avatar-wrap">
+            <div class="avatar avatar_oITdBA"></div>
+            <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#23bf60"></span></span>
+          </div>
+          <div class="body">
+            <div class="msg-head"><b>loom</b><time>Today at 14:09</time></div>
+            <div class="container_seLrDE voice-pill">
+              <div class="playButtonContainer_seLrDE"><span class="playIcon_seLrDE">▶</span></div>
+              <div class="waveform_seLrDE" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:28px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:28px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:8px"></i></div>
+              <span class="duration_seLrDE">0:14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="channelBottomBarArea_z_gUBg">
+        <div class="channelTextArea_z_gUBg">
+          <textarea rows="1" placeholder="Message #frutiger-aero"></textarea>
+        </div>
+        <button class="button_9OQtot lookFilled_9OQtot colorBrand_9OQtot">Send</button>
+      </div>
+    </div>
+
+    <div class="membersWrap_86es0b">
+      <div class="container_86es0b">
+        <div class="members_86es0b">
+          <div class="membersGroup_86es0b">Online — 3</div>
+
+          <div class="member_86es0b">
+            <div class="avatar-wrap">
+              <div class="avatar avatar_86es0b"></div>
+              <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#23bf60"></span></span>
+            </div>
+            <span class="member-name role">v</span>
+          </div>
+          <div class="member_86es0b">
+            <div class="avatar-wrap">
+              <div class="avatar avatar_86es0b"></div>
+              <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#23bf60"></span></span>
+            </div>
+            <span class="member-name">loom</span>
+          </div>
+          <div class="member_86es0b">
+            <div class="avatar-wrap">
+              <div class="avatar away avatar_86es0b"></div>
+              <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#f0a92e"></span></span>
+            </div>
+            <span class="member-name">bubble</span>
+          </div>
+
+          <div class="membersGroup_86es0b">Offline — 1</div>
+          <div class="member_86es0b">
+            <div class="avatar-wrap">
+              <div class="avatar away avatar_86es0b"></div>
+              <span class="status-wrap mask_PlwcO5"><span class="status_PlwcO5" style="background-color:#8fb3c6"></span></span>
+            </div>
+            <span class="member-name">hill</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="outer_P1YEjQ user-profile-popout" id="profile-popout">
+    <div class="pop-head">
+      <div class="avatar"></div>
+      <div><b>checkpoint</b><small>Idle</small></div>
+    </div>
+    <div class="card_xZJtlG">Checkpoint 2026</div>
+    <div class="card_c_ash1 orbWalletPrimaryCard_OqyRup">Badges · 10050 Orbs</div>
+    <div class="card_k0Unn4 card_xZJtlG item_b5PEJH">Switch Accounts</div>
+    <div class="card_uuZcaR card_xZJtlG item_b5PEJH">Copy User ID</div>
+    <button class="button_9OQtot lookFilled_9OQtot colorBrand_9OQtot">Edit Profile</button>
+  </div>
+
+  <div role="tooltip" class="mock-tooltip">Glossy tooltip — chunk #frutiger-aero</div>
+</div>
+<div class="mock-caption">preview only — mock window using Discord's live class prefixes</div>
+</body>
+</html>
