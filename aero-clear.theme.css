@@ -1,0 +1,1700 @@
+/**
+ * @name Frutiger Aero (Clear)
+ * @author V
+ * @version 2.8.0
+ * @description Clear glass edition — sky, hills, luminous grass and drifting bubbles — Vista-era Aero on Discord.
+ * @website https://vencord.dev
+ */
+
+/* ============================================================================
+   AERO — a Frutiger Aero theme for Discord, loaded through Vencord's themes.
+   Bright sky, clouds, rolling hills, water reflection and bubbles live behind
+   deep-frosted glass panels: chat, sidebars and the member list are frosted
+   white-blue panes with edge gloss, glossy aqua selected-channel pills,
+   Vista-style buttons, pale-green mention highlights and a custom aqua
+   scrollbar. Recolor from the palette block below.
+   ============================================================================ */
+
+:root {
+    /* --- palette ---------------------------------------------------------- */
+    --aero-blue:      #0a9fe8;   /* brand / buttons          */
+    --aero-cyan:      #7fdcff;   /* highlights, sparkle      */
+    --aero-deep:      #0b7cc6;   /* gradient body            */
+    --aero-deeper:    #0a70b5;   /* gradient base            */
+    --aero-ink:       #0d3b55;   /* body text                */
+    --aero-ink-strong:#052c42;   /* headings                 */
+    --aero-ink-soft:  #3f748c;   /* secondary text           */
+    --aero-ink-faint: #6c97a9;   /* placeholders             */
+    --aero-link:      #0070c9;
+    --aero-green:     #1fa851;
+    --aero-amber:     #e59a00;
+    --aero-red:       #e0383b;
+
+    /* --- glass — alpha of each pane (raise toward 1 for more opacity) -----
+       v2.3: lowered so the vista (sky, clouds, mountains, lake) reads through
+       every pane instead of flattening to a blue slab. Raise if text feels
+       thin on a bright monitor. */
+    --aero-glass-chat:  rgba(246, 252, 255, 0.34);  /* chat, modals, cards  */
+    --aero-glass-panel: rgba(224, 245, 255, 0.26);  /* sidebars, members    */
+    --aero-glass-rail:  rgba(178, 226, 250, 0.12);  /* server rail          */
+    --aero-glass-float: rgba(248, 253, 255, 0.93);  /* menus, tooltips      */
+    --aero-glass-input: rgba(255, 255, 255, 0.74);  /* chat input           */
+    --aero-glass-scrim: rgba(4, 48, 78, 0.40);      /* modal backdrop       */
+    --aero-blur:        0px;                        /* pane blur radius     */
+    --aero-edge:        rgba(255, 255, 255, 0.58);  /* glass edge light     */
+    --aero-glass-sidebar: rgba(236, 249, 255, 0.16); /* left channel list   */
+    --aero-glass-members: rgba(222, 244, 255, 0.14); /* right member pane   */
+    --aero-glass-heading: rgba(250, 254, 255, 0.90); /* profile popouts     */
+
+    /* --- highlighted ("mentioned") message tint --------------------------- */
+    --aero-mentioned:       rgba(182, 242, 176, 0.46);  /* pale green       */
+    --aero-mentioned-hover: rgba(166, 236, 160, 0.60);
+}
+
+/* --- the vista: sky, clouds, sun glare, hills, water sheen, bubbles ------- */
+html, body { background-color: #2f9df0; }
+
+/* Bubbles are built from three stacked gradients each: a glass body whose
+   rim brightens toward the edge, an offset specular highlight up-left, and a
+   secondary bounce glint down-right. Offsets use calc() px so the highlight
+   sits inside the rim at any radius. */
+#app-mount {
+    background-color: #4aa9e8;
+    background-image:
+        /* --- photo sky (v2.8): cumulus banks, cirrus streaks, low sun bloom - */
+radial-gradient(ellipse 28% 22% at 83% 54.72%, rgba(255,253,240,0.92) 0%, rgba(255,251,232,0.58) 22%, rgba(255,246,214,0.24) 44%, rgba(255,245,210,0) 70%),
+radial-gradient(ellipse 58% 36% at 79% 57%, rgba(255,250,234,0.30) 0%, rgba(255,248,224,0.14) 42%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 92% 38% at 56% 61.56%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 48%, rgba(255,255,255,0) 80%),
+radial-gradient(ellipse 17.22% 2.3% at 53.27% 24.65%, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.09) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 10.85% 1.45% at 26.1% 20.58%, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.1) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 11.76% 1.57% at 74.59% 11.2%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.11) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 12.58% 1.68% at 61.88% 16.92%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.11) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 12.22% 1.63% at 68.35% 8.77%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.11) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 9.88% 1.32% at 49.95% 27.26%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.12) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 15.27% 2.04% at 26.28% 19.56%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.1) 42%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.48% 1.56% at -1.2% 20.58%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.25) 30%, rgba(255,255,255,0.13) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.37% 2.38% at 2.71% 19.2%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.54% 3.61% at 5.69% 19.2%, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0.35) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.84% 3.34% at 8.83% 17.72%, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0.34) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.89% 4.91% at 10.16% 17.91%, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.5) 30%, rgba(255,255,255,0.27) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 6.41% 3.93% at 14.12% 17.86%, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0.48) 30%, rgba(255,255,255,0.26) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.88% 4.81% at 16.35% 18.42%, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.46) 30%, rgba(255,255,255,0.25) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.65% 3.57% at 20.5% 19.22%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.35) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.49% 2.86% at 23.24% 19.86%, rgba(255,255,255,0.29) 0%, rgba(255,255,255,0.25) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.44% 1.67% at 25.8% 20.77%, rgba(255,255,255,0.29) 0%, rgba(255,255,255,0.25) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.68% 1.55% at 19.68% 18.4%, rgba(255,255,255,0.41) 0%, rgba(255,255,255,0.34) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.86% 1.72% at 13.21% 17.94%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.47) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.76% 1.63% at 13.16% 17.31%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.37) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2% 1.85% at 14.6% 18.44%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.34) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 14.04% 7.49% at 13% 20.31%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.2) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 16.2% 6.91% at 15.16% 26.55%, rgba(146,172,202,0.34) 0%, rgba(146,172,202,0.2) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 2.59% 1.76% at 23.66% 13.81%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.23) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.24% 2.03% at 27.5% 13.49%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.1% 2.77% at 29.3% 12.65%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.35) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.67% 3.77% at 31.19% 11.29%, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.41) 30%, rgba(255,255,255,0.22) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.75% 4.88% at 34.16% 11.76%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.38) 30%, rgba(255,255,255,0.21) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.48% 3.79% at 37.23% 11.68%, rgba(255,255,255,0.51) 0%, rgba(255,255,255,0.45) 30%, rgba(255,255,255,0.25) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.25% 3.87% at 40.02% 12.16%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.39) 30%, rgba(255,255,255,0.21) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.73% 3.06% at 42.41% 12.84%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.32) 30%, rgba(255,255,255,0.18) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.45% 2.35% at 46.37% 13.97%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.26) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.95% 1.82% at 47.4% 14.55%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.55% 1.43% at 38.49% 12.2%, rgba(255,255,255,0.57) 0%, rgba(255,255,255,0.47) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.62% 2.42% at 34.93% 12.08%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0.3) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.75% 1.62% at 36.77% 10.35%, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.38) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.08% 1.93% at 37.28% 9.77%, rgba(255,255,255,0.51) 0%, rgba(255,255,255,0.42) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 13% 6.93% at 36% 13.61%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 15% 6.4% at 38% 19.39%, rgba(146,172,202,0.31) 0%, rgba(146,172,202,0.18) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 2.67% 1.84% at 46.68% 25.52%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.21) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.81% 3.12% at 50.66% 23.51%, rgba(255,255,255,0.27) 0%, rgba(255,255,255,0.24) 30%, rgba(255,255,255,0.13) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.63% 3.37% at 52.93% 23.23%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.35) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.11% 3.61% at 55.79% 22.56%, rgba(255,255,255,0.47) 0%, rgba(255,255,255,0.42) 30%, rgba(255,255,255,0.23) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.91% 3.71% at 60.14% 21.39%, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0.47) 30%, rgba(255,255,255,0.26) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 6.06% 4.18% at 63.03% 20.48%, rgba(255,255,255,0.53) 0%, rgba(255,255,255,0.47) 30%, rgba(255,255,255,0.25) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.92% 4.08% at 65.97% 21.63%, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0.34) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.62% 3.9% at 67.07% 21.35%, rgba(255,255,255,0.47) 0%, rgba(255,255,255,0.42) 30%, rgba(255,255,255,0.23) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.51% 3.2% at 71.9% 22.31%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.31) 30%, rgba(255,255,255,0.17) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.34% 2.11% at 74.13% 24.19%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.25) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.55% 1.66% at 76.23% 24.76%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.91% 2.69% at 58.8% 19.44%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.45) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.18% 2.02% at 68.51% 19.55%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.36) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.9% 1.75% at 67.51% 19.5%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.35) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.76% 1.62% at 62.82% 21.14%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.32) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 15.6% 8.32% at 62% 24.09%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.19) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 18% 7.68% at 64.4% 31.02%, rgba(146,172,202,0.32) 0%, rgba(146,172,202,0.19) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 3.11% 1.89% at 72.47% 17.02%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.21) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.94% 2.33% at 74.78% 17.09%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.94% 3.08% at 77.69% 15.12%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.37) 30%, rgba(255,255,255,0.2) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.75% 3.99% at 78.75% 14.98%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.31) 30%, rgba(255,255,255,0.17) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.09% 3.71% at 80.84% 14.63%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.38) 30%, rgba(255,255,255,0.21) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.79% 4.7% at 83.46% 14.84%, rgba(255,255,255,0.47) 0%, rgba(255,255,255,0.41) 30%, rgba(255,255,255,0.22) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.3% 4.01% at 86.99% 15.34%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.39) 30%, rgba(255,255,255,0.21) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.87% 3.64% at 88.37% 15.64%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.39) 30%, rgba(255,255,255,0.22) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.59% 2.72% at 90.29% 15.12%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0.33) 30%, rgba(255,255,255,0.18) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.76% 3.01% at 93.57% 16.67%, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.3) 30%, rgba(255,255,255,0.16) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.92% 1.21% at 96.61% 17.29%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.19) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.44% 2.26% at 80.44% 14.2%, rgba(255,255,255,0.47) 0%, rgba(255,255,255,0.38) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.24% 2.07% at 89.93% 14.34%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.36) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.35% 1.25% at 79.58% 14.92%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.34) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.46% 1.35% at 88.4% 13.93%, rgba(255,255,255,0.49) 0%, rgba(255,255,255,0.41) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 12.48% 6.66% at 84% 17.1%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 14.4% 6.14% at 85.92% 22.65%, rgba(146,172,202,0.31) 0%, rgba(146,172,202,0.18) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 1.98% 1.3% at 8.8% 37.89%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.14) 30%, rgba(255,255,255,0.07) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.3% 2.36% at 11.52% 36.71%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.71% 2.46% at 13.64% 35.87%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.21) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.57% 3.07% at 16.91% 34.85%, rgba(255,255,255,0.27) 0%, rgba(255,255,255,0.23) 30%, rgba(255,255,255,0.13) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.83% 4.33% at 19.36% 35.19%, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.34) 30%, rgba(255,255,255,0.18) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.73% 3.48% at 21.63% 35.44%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.32) 30%, rgba(255,255,255,0.17) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.52% 3.74% at 24.65% 35.88%, rgba(255,255,255,0.31) 0%, rgba(255,255,255,0.27) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.51% 2.83% at 26.22% 36.18%, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.3) 30%, rgba(255,255,255,0.16) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.14% 2.57% at 29.69% 36.12%, rgba(255,255,255,0.31) 0%, rgba(255,255,255,0.27) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.61% 2.65% at 31.91% 37.55%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.21) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.23% 1.86% at 35% 37.7%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.14) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.71% 1.58% at 27.92% 34.19%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0.3) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.72% 2.52% at 17.77% 34.54%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0.3) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.22% 2.05% at 27.52% 34.38%, rgba(255,255,255,0.33) 0%, rgba(255,255,255,0.27) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.77% 1.64% at 25.93% 34.19%, rgba(255,255,255,0.29) 0%, rgba(255,255,255,0.24) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 13.52% 7.21% at 22% 37.48%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 15.6% 6.66% at 24.08% 43.49%, rgba(146,172,202,0.24) 0%, rgba(146,172,202,0.14) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 3.02% 2.02% at 55.43% 39.99%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.19) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.62% 2.25% at 58.1% 38.93%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.4% 3.14% at 62.42% 36.32%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.26) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.53% 4.72% at 63.36% 37.03%, rgba(255,255,255,0.29) 0%, rgba(255,255,255,0.26) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.56% 4.49% at 67.03% 35.34%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.35) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 6.81% 4.12% at 69.03% 35.23%, rgba(255,255,255,0.41) 0%, rgba(255,255,255,0.36) 30%, rgba(255,255,255,0.19) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.57% 3.51% at 72.13% 36.12%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.37) 30%, rgba(255,255,255,0.2) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.51% 3.73% at 74.18% 35.97%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.09% 2.65% at 78.27% 37.53%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.31) 30%, rgba(255,255,255,0.17) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.4% 2.55% at 80.11% 37.92%, rgba(255,255,255,0.29) 0%, rgba(255,255,255,0.25) 30%, rgba(255,255,255,0.14) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.49% 2.2% at 84% 39.45%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.61% 1.48% at 65.32% 36.76%, rgba(255,255,255,0.51) 0%, rgba(255,255,255,0.42) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.84% 2.62% at 68.4% 34.37%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.3) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.71% 1.58% at 74.9% 35.22%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.33) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.85% 2.63% at 68.51% 34.62%, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.4) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 14.56% 7.77% at 70% 38.48%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.16) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 16.8% 7.17% at 72.24% 44.95%, rgba(146,172,202,0.27) 0%, rgba(146,172,202,0.16) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 2.07% 1.8% at 37.19% 32.26%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.15) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.86% 2.52% at 39.56% 32.51%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3% 2.31% at 41.2% 31.24%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.19) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.9% 2.74% at 43.2% 30.11%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.21) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.28% 2.66% at 44.68% 29.7%, rgba(255,255,255,0.33) 0%, rgba(255,255,255,0.29) 30%, rgba(255,255,255,0.16) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.69% 3.4% at 46.37% 30.47%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.23) 30%, rgba(255,255,255,0.13) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.45% 3.1% at 49.57% 30.68%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.23) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.25% 3.1% at 50.25% 31.02%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.2) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.48% 2.42% at 52.73% 31.41%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.97% 1.88% at 55.29% 31.76%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.15) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.69% 1.44% at 56.82% 32.61%, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.11) 30%, rgba(255,255,255,0.06) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.24% 1.15% at 42.83% 29.52%, rgba(255,255,255,0.33) 0%, rgba(255,255,255,0.27) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.44% 1.33% at 46.46% 29.99%, rgba(255,255,255,0.27) 0%, rgba(255,255,255,0.22) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.08% 1.93% at 43.14% 31.12%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.24) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.08% 1.92% at 49.06% 30.91%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.23) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 10.4% 5.55% at 47% 32.21%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 12% 5.12% at 48.6% 36.83%, rgba(146,172,202,0.2) 0%, rgba(146,172,202,0.12) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 1.61% 1.03% at 87.58% 44.05%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.14) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.07% 1.66% at 88.52% 43.84%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.17) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.66% 1.74% at 89.94% 43.4%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.2) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.84% 2.33% at 90.84% 43.52%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.19) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.16% 2.01% at 92.8% 42.49%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.23) 30%, rgba(255,255,255,0.13) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.01% 2.42% at 94.5% 42.11%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3% 1.85% at 95.48% 43.14%, rgba(255,255,255,0.31) 0%, rgba(255,255,255,0.27) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.56% 1.56% at 96% 43.35%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.19) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.94% 1.63% at 98.48% 43.9%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.17) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.83% 1.56% at 99.56% 44.01%, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.13) 30%, rgba(255,255,255,0.07) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.26% 0.98% at 100.52% 44.32%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.15) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.07% 0.99% at 96.35% 42.08%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.27) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.16% 1.08% at 94.89% 42.51%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.23) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.17% 1.08% at 96.85% 42.88%, rgba(255,255,255,0.29) 0%, rgba(255,255,255,0.24) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 0.86% 0.79% at 94.99% 43.2%, rgba(255,255,255,0.33) 0%, rgba(255,255,255,0.27) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 7.28% 3.88% at 94% 44.03%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.11) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 8.4% 3.58% at 95.12% 47.27%, rgba(146,172,202,0.19) 0%, rgba(146,172,202,0.11) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 1.55% 1.25% at -2.61% 43.61%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.11) 30%, rgba(255,255,255,0.06) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.97% 1.5% at -1.6% 43.66%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.2% 1.93% at 0.37% 42.97%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.2) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.37% 1.74% at 1.42% 42.86%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.86% 2.25% at 3.02% 42.11%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.2) 30%, rgba(255,255,255,0.11) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.88% 2.43% at 4.14% 42.09%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.27) 30%, rgba(255,255,255,0.15) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.26% 2.34% at 5.32% 42.19%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.89% 2.41% at 6.28% 42.5%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.21) 30%, rgba(255,255,255,0.12) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.24% 1.73% at 7.89% 42.84%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.84% 1.5% at 9.45% 43.45%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.16% 1.02% at 10.75% 43.9%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.14) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 0.81% 0.75% at 1.98% 41.47%, rgba(255,255,255,0.33) 0%, rgba(255,255,255,0.27) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.24% 1.15% at 5.52% 41.95%, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.19) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.02% 0.94% at 2.63% 42.11%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.25) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.26% 1.16% at 4.77% 41.93%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.25) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 7.28% 3.88% at 4% 43.46%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.11) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 8.4% 3.58% at 5.12% 46.7%, rgba(146,172,202,0.19) 0%, rgba(146,172,202,0.11) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 1.79% 1.16% at 43.33% 8.31%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.09) 30%, rgba(255,255,255,0.05) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.3% 2.34% at 45.91% 6.25%, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.12) 30%, rgba(255,255,255,0.06) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.14% 2.21% at 48.44% 6.04%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.17) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.27% 3.07% at 50.41% 5.49%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.17% 2.92% at 51.71% 5.73%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 5.21% 4.18% at 54.04% 4.59%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.17% 3.55% at 58.05% 5.35%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.19) 30%, rgba(255,255,255,0.1) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 4.23% 2.78% at 59.16% 5.37%, rgba(255,255,255,0.19) 0%, rgba(255,255,255,0.17) 30%, rgba(255,255,255,0.09) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 3.75% 3.26% at 62.03% 5.74%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.14) 30%, rgba(255,255,255,0.08) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.49% 2.16% at 63.29% 6.45%, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.11) 30%, rgba(255,255,255,0.06) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 2.05% 1.69% at 65.24% 6.57%, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.1) 30%, rgba(255,255,255,0.05) 54%, rgba(255,255,255,0) 78%),
+radial-gradient(ellipse 1.49% 1.37% at 50% 5.34%, rgba(255,255,255,0.21) 0%, rgba(255,255,255,0.17) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.76% 1.62% at 58.72% 3.85%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.17) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 1.3% 1.2% at 58.66% 5.23%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.21) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 2.09% 1.93% at 52.07% 5.43%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.21) 44%, rgba(255,255,255,0) 76%),
+radial-gradient(ellipse 11.44% 6.1% at 55% 6.99%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.09) 45%, rgba(255,255,255,0) 74%),
+radial-gradient(ellipse 13.2% 5.63% at 56.76% 12.07%, rgba(146,172,202,0.16) 0%, rgba(146,172,202,0.09) 42%, rgba(146,172,202,0) 72%),
+radial-gradient(ellipse 11.2% 1.69% at 12.88% 50.03%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.1) 46%, rgba(255,255,255,0) 80%),
+radial-gradient(ellipse 18.03% 2.72% at 88.56% 50.9%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.14) 46%, rgba(255,255,255,0) 80%),
+radial-gradient(ellipse 12.08% 1.83% at 49.38% 51.42%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.1) 46%, rgba(255,255,255,0) 80%),
+radial-gradient(ellipse 14.03% 2.12% at 53.07% 49.86%, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.09) 46%, rgba(255,255,255,0) 80%),
+radial-gradient(ellipse 19.54% 2.95% at 54.02% 50.69%, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.12) 46%, rgba(255,255,255,0) 80%),
+radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.11) 46%, rgba(255,255,255,0) 80%),
+
+        /* --- sky: deep azure to pale horizon ------------------------------- */
+        linear-gradient(180deg, #0a4dab 0%, #0f60c4 9%, #1a78d4 19%, #2e90e2 32%, #52a9ea 45%, #7fc1f0 56%, #a8d5f4 64%, #c8e6f7 73%, #e2f1fa 84%, #f2f8fc 93%, #f9fbfc 100%);
+    background-attachment: fixed;
+}
+
+/* ============================================================================
+   PHOTO LANDSCAPE (v2.8) — #app-mount::before paints a realistic daylight vista:
+   haze-softened hill ranges behind the horizon, a bright lime meadow with a soft
+   lime glow, sweeping light bands, faint grass texture, bokeh highlights and
+   out-of-focus foreground. Every tile is a pure CSS gradient; coordinates are
+   viewport percentages tuned for 16:9. The meadow base starts at 57% — shift
+   the H constant in the generator to move the horizon.
+   ============================================================================ */
+#app-mount::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(0.5px);
+    background-repeat: no-repeat;
+    background-image:
+        radial-gradient(ellipse 0.96% 1.71% at 84.97% 62.81%, rgba(255,244,170,0.09) 0%, rgba(255,244,170,0.07) 55%, rgba(255,244,170,0.03) 78%, rgba(255,244,170,0) 100%),
+        radial-gradient(ellipse 0.71% 1.25% at 77.86% 94.35%, rgba(255,244,170,0.11) 0%, rgba(255,244,170,0.09) 55%, rgba(255,244,170,0.04) 78%, rgba(255,244,170,0) 100%),
+        radial-gradient(ellipse 1.3% 2.32% at 46.25% 78.34%, rgba(255,250,224,0.12) 0%, rgba(255,250,224,0.1) 55%, rgba(255,250,224,0.04) 78%, rgba(255,250,224,0) 100%),
+        radial-gradient(ellipse 0.42% 0.74% at 94% 73.98%, rgba(255,244,170,0.09) 0%, rgba(255,244,170,0.07) 55%, rgba(255,244,170,0.03) 78%, rgba(255,244,170,0) 100%),
+        radial-gradient(ellipse 0.81% 1.44% at 5.25% 76.03%, rgba(222,248,168,0.12) 0%, rgba(222,248,168,0.1) 55%, rgba(222,248,168,0.04) 78%, rgba(222,248,168,0) 100%),
+        radial-gradient(ellipse 1.58% 2.82% at 92.16% 63.05%, rgba(255,244,170,0.13) 0%, rgba(255,244,170,0.11) 55%, rgba(255,244,170,0.04) 78%, rgba(255,244,170,0) 100%),
+        radial-gradient(ellipse 0.44% 0.78% at 22.07% 64.82%, rgba(255,250,224,0.13) 0%, rgba(255,250,224,0.1) 55%, rgba(255,250,224,0.04) 78%, rgba(255,250,224,0) 100%),
+        radial-gradient(ellipse 1.25% 2.22% at 36.5% 88.14%, rgba(255,250,224,0.12) 0%, rgba(255,250,224,0.1) 55%, rgba(255,250,224,0.04) 78%, rgba(255,250,224,0) 100%),
+        radial-gradient(ellipse 1.6% 2.84% at 81.67% 80.43%, rgba(222,248,168,0.06) 0%, rgba(222,248,168,0.05) 55%, rgba(222,248,168,0.02) 78%, rgba(222,248,168,0) 100%),
+        radial-gradient(ellipse 0.77% 1.38% at 82.36% 85.17%, rgba(222,248,168,0.07) 0%, rgba(222,248,168,0.06) 55%, rgba(222,248,168,0.02) 78%, rgba(222,248,168,0) 100%),
+        radial-gradient(ellipse 0.68% 1.2% at 72.21% 89.81%, rgba(255,250,224,0.1) 0%, rgba(255,250,224,0.08) 55%, rgba(255,250,224,0.03) 78%, rgba(255,250,224,0) 100%),
+        radial-gradient(ellipse 0.88% 1.57% at 89.83% 81.57%, rgba(222,248,168,0.12) 0%, rgba(222,248,168,0.1) 55%, rgba(222,248,168,0.04) 78%, rgba(222,248,168,0) 100%),
+        radial-gradient(ellipse 0.5% 0.88% at 88.4% 82.07%, rgba(255,244,170,0.06) 0%, rgba(255,244,170,0.05) 55%, rgba(255,244,170,0.02) 78%, rgba(255,244,170,0) 100%),
+        radial-gradient(ellipse 1.28% 2.28% at 53.79% 69%, rgba(255,250,224,0.09) 0%, rgba(255,250,224,0.07) 55%, rgba(255,250,224,0.03) 78%, rgba(255,250,224,0) 100%),
+        radial-gradient(ellipse 42% 25.39% at 0% 102%, rgba(196,238,126,0.30) 0%, rgba(196,238,126,0.16) 46%, rgba(196,238,126,0) 78%),
+        radial-gradient(ellipse 40% 24.18% at 100% 102%, rgba(206,242,134,0.28) 0%, rgba(206,242,134,0.15) 46%, rgba(206,242,134,0) 78%),
+        radial-gradient(ellipse 30% 18.13% at 26% 103%, rgba(180,230,112,0.20) 0%, rgba(180,230,112,0.11) 50%, rgba(180,230,112,0) 80%),
+        radial-gradient(ellipse 30% 18.13% at 74% 103%, rgba(188,234,118,0.20) 0%, rgba(188,234,118,0.11) 50%, rgba(188,234,118,0) 80%),
+        radial-gradient(ellipse 6.5% 19.64% at 11% 88%, rgba(150,214,84,0.16) 0%, rgba(150,214,84,0.08) 55%, rgba(150,214,84,0) 82%),
+        radial-gradient(ellipse 6.5% 19.64% at 89% 90%, rgba(160,220,90,0.15) 0%, rgba(160,220,90,0.07) 55%, rgba(160,220,90,0) 82%),
+        radial-gradient(ellipse 8.5% 21.16% at 63% 98%, rgba(140,208,78,0.14) 0%, rgba(140,208,78,0.07) 55%, rgba(140,208,78,0) 82%),
+        linear-gradient(180deg, rgba(240,255,200,0) 53%, rgba(240,255,192,0.16) 55%, rgba(236,252,180,0.26) 56.5%, rgba(228,250,166,0.20) 58.5%, rgba(214,246,140,0.09) 60.6%, rgba(206,242,140,0) 63%),
+        linear-gradient(180deg, rgba(232,246,252,0) 50.5%, rgba(232,246,250,0.12) 53%, rgba(234,248,248,0.22) 55.2%, rgba(236,249,238,0.32) 57.6%, rgba(230,248,220,0.25) 59.8%, rgba(222,246,196,0.13) 62.2%, rgba(216,244,180,0.05) 64.6%, rgba(214,244,170,0) 67%),
+        linear-gradient(180deg, rgba(238,250,214,0) 0%, rgba(236,248,212,0.38) 18%, rgba(228,246,194,0.26) 42%, rgba(220,246,172,0.10) 70%, rgba(214,244,150,0) 100%),
+        linear-gradient(180deg, rgba(214,246,156,0) 82.8%, rgba(214,246,156,0.10) 93.12%, rgba(222,250,168,0.18) 100%),
+        radial-gradient(ellipse 38.54% 3.5% at 63% 60.13%, rgba(255,250,190,0.18) 0%, rgba(255,250,190,0.11) 48%, rgba(255,250,190,0) 82%),
+        radial-gradient(ellipse 29.01% 4.67% at 70.1% 65.71%, rgba(232,255,170,0.11) 0%, rgba(232,255,170,0.07) 48%, rgba(232,255,170,0) 82%),
+        radial-gradient(ellipse 38.35% 2.47% at 65.72% 69.49%, rgba(232,255,170,0.22) 0%, rgba(232,255,170,0.13) 48%, rgba(232,255,170,0) 82%),
+        radial-gradient(ellipse 41.45% 4.23% at 18.1% 75.29%, rgba(255,250,190,0.11) 0%, rgba(255,250,190,0.07) 48%, rgba(255,250,190,0) 82%),
+        radial-gradient(ellipse 37.57% 4.85% at 82.72% 79.11%, rgba(232,255,170,0.15) 0%, rgba(232,255,170,0.09) 48%, rgba(232,255,170,0) 82%),
+        radial-gradient(ellipse 36.73% 4.68% at 17.49% 84.49%, rgba(232,255,170,0.2) 0%, rgba(232,255,170,0.12) 48%, rgba(232,255,170,0) 82%),
+        radial-gradient(ellipse 42.61% 3.68% at 17.2% 88.85%, rgba(255,250,190,0.21) 0%, rgba(255,250,190,0.12) 48%, rgba(255,250,190,0) 82%),
+        radial-gradient(ellipse 31.53% 5.06% at 15.5% 95.65%, rgba(232,255,170,0.17) 0%, rgba(232,255,170,0.1) 48%, rgba(232,255,170,0) 82%),
+        radial-gradient(ellipse 21% 8.21% at 81% 66.46%, rgba(255,244,168,0.22) 0%, rgba(255,244,168,0.10) 55%, rgba(255,244,168,0) 82%),
+        radial-gradient(ellipse 25% 8.89% at 76% 75.92%, rgba(255,240,150,0.13) 0%, rgba(255,240,150,0.06) 55%, rgba(255,240,150,0) 84%),
+        radial-gradient(ellipse 8.52% 4.24% at 73.86% 89.62%, rgba(224,248,150,0.13) 0%, rgba(224,248,150,0.07) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 12.11% 6.03% at 25.05% 63.3%, rgba(224,248,150,0.15) 0%, rgba(224,248,150,0.08) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 9.55% 4.75% at 25.81% 88.95%, rgba(224,248,150,0.15) 0%, rgba(224,248,150,0.08) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 10.52% 5.24% at 27.86% 89.38%, rgba(224,248,150,0.21) 0%, rgba(224,248,150,0.12) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 11.32% 5.63% at 7.01% 77.57%, rgba(224,248,150,0.15) 0%, rgba(224,248,150,0.08) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 8.37% 4.17% at 22.09% 68.45%, rgba(224,248,150,0.12) 0%, rgba(224,248,150,0.07) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 8.19% 4.08% at 29.31% 86.46%, rgba(224,248,150,0.11) 0%, rgba(224,248,150,0.06) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 6.24% 3.11% at 80.08% 65.18%, rgba(224,248,150,0.13) 0%, rgba(224,248,150,0.07) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 8.66% 4.31% at 81.65% 64.26%, rgba(224,248,150,0.15) 0%, rgba(224,248,150,0.08) 50%, rgba(224,248,150,0) 80%),
+        radial-gradient(ellipse 10.81% 5.38% at 70.58% 93.56%, rgba(224,248,150,0.18) 0%, rgba(224,248,150,0.1) 50%, rgba(224,248,150,0) 80%),
+        repeating-linear-gradient(89deg, rgba(248,255,196,0.022) 0 1px, rgba(248,255,196,0) 1px 4px, rgba(30,92,26,0.022) 4px 5px, rgba(30,92,26,0) 5px 8px),
+        repeating-linear-gradient(89deg, rgba(248,255,196,0.028) 0 1px, rgba(248,255,196,0) 1px 7px, rgba(30,92,26,0.028) 7px 8px, rgba(30,92,26,0) 8px 14px),
+        radial-gradient(ellipse 4.46% 1.03% at 2.1% 57.35%, rgba(208,240,145,0.64) 0%, rgba(200,236,132,0.56) 62%, rgba(192,230,126,0.27) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.33% 1.08% at 5.79% 57.35%, rgba(208,240,145,0.68) 0%, rgba(200,236,132,0.6) 62%, rgba(192,230,126,0.29) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 4.78% 0.56% at 7.22% 57.35%, rgba(208,240,145,0.47) 0%, rgba(200,236,132,0.42) 62%, rgba(192,230,126,0.2) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 3.92% 1.53% at 12.25% 57.35%, rgba(208,240,145,0.54) 0%, rgba(200,236,132,0.47) 62%, rgba(192,230,126,0.23) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 5.73% 0.63% at 15.69% 57.35%, rgba(208,240,145,0.71) 0%, rgba(200,236,132,0.63) 62%, rgba(192,230,126,0.3) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 8.37% 0.94% at 17.3% 57.35%, rgba(208,240,145,0.57) 0%, rgba(200,236,132,0.5) 62%, rgba(192,230,126,0.24) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.88% 1.84% at 20.75% 57.35%, rgba(208,240,145,0.47) 0%, rgba(200,236,132,0.42) 62%, rgba(192,230,126,0.2) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.08% 1.75% at 25.67% 57.35%, rgba(208,240,145,0.61) 0%, rgba(200,236,132,0.54) 62%, rgba(192,230,126,0.26) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.34% 0.87% at 28.69% 57.35%, rgba(208,240,145,0.79) 0%, rgba(200,236,132,0.7) 62%, rgba(192,230,126,0.33) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6% 0.57% at 31.6% 57.35%, rgba(208,240,145,0.48) 0%, rgba(200,236,132,0.42) 62%, rgba(192,230,126,0.2) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 8.16% 1.41% at 34.06% 57.35%, rgba(208,240,145,0.48) 0%, rgba(200,236,132,0.42) 62%, rgba(192,230,126,0.2) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.21% 0.57% at 39.41% 57.35%, rgba(208,240,145,0.65) 0%, rgba(200,236,132,0.57) 62%, rgba(192,230,126,0.27) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.47% 1.01% at 41.76% 57.35%, rgba(208,240,145,0.61) 0%, rgba(200,236,132,0.54) 62%, rgba(192,230,126,0.26) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 3.34% 0.69% at 45.67% 57.35%, rgba(208,240,145,0.54) 0%, rgba(200,236,132,0.47) 62%, rgba(192,230,126,0.23) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.32% 0.63% at 47.86% 57.35%, rgba(208,240,145,0.62) 0%, rgba(200,236,132,0.55) 62%, rgba(192,230,126,0.26) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 5.15% 0.95% at 52.16% 57.35%, rgba(208,240,145,0.54) 0%, rgba(200,236,132,0.47) 62%, rgba(192,230,126,0.23) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 4.24% 1.65% at 54.01% 57.35%, rgba(208,240,145,0.77) 0%, rgba(200,236,132,0.68) 62%, rgba(192,230,126,0.32) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.8% 1.61% at 58.96% 57.35%, rgba(208,240,145,0.55) 0%, rgba(200,236,132,0.48) 62%, rgba(192,230,126,0.23) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.07% 1.44% at 62.02% 57.35%, rgba(208,240,145,0.74) 0%, rgba(200,236,132,0.66) 62%, rgba(192,230,126,0.31) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.42% 1.17% at 64.49% 57.35%, rgba(208,240,145,0.74) 0%, rgba(200,236,132,0.66) 62%, rgba(192,230,126,0.31) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 3.91% 0.74% at 67.16% 57.35%, rgba(208,240,145,0.82) 0%, rgba(200,236,132,0.72) 62%, rgba(192,230,126,0.34) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 5.8% 0.88% at 72.24% 57.35%, rgba(208,240,145,0.7) 0%, rgba(200,236,132,0.61) 62%, rgba(192,230,126,0.29) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 4.89% 1.56% at 74.46% 57.35%, rgba(208,240,145,0.72) 0%, rgba(200,236,132,0.64) 62%, rgba(192,230,126,0.3) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.41% 1.01% at 77.75% 57.35%, rgba(208,240,145,0.76) 0%, rgba(200,236,132,0.67) 62%, rgba(192,230,126,0.32) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 5.6% 1.04% at 81.69% 57.35%, rgba(208,240,145,0.66) 0%, rgba(200,236,132,0.58) 62%, rgba(192,230,126,0.28) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.5% 1.07% at 83.75% 57.35%, rgba(208,240,145,0.7) 0%, rgba(200,236,132,0.62) 62%, rgba(192,230,126,0.29) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 6.73% 0.97% at 87.96% 57.35%, rgba(208,240,145,0.76) 0%, rgba(200,236,132,0.67) 62%, rgba(192,230,126,0.32) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.58% 0.98% at 92.8% 57.35%, rgba(208,240,145,0.52) 0%, rgba(200,236,132,0.46) 62%, rgba(192,230,126,0.22) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 7.5% 1.57% at 95.7% 57.35%, rgba(208,240,145,0.48) 0%, rgba(200,236,132,0.42) 62%, rgba(192,230,126,0.2) 84%, rgba(186,226,120,0) 100%),
+        radial-gradient(ellipse 5.48% 1.1% at 98.73% 57.35%, rgba(208,240,145,0.51) 0%, rgba(200,236,132,0.45) 62%, rgba(192,230,126,0.21) 84%, rgba(186,226,120,0) 100%),
+        linear-gradient(180deg, rgba(236,255,160,0) 0%, rgba(236,255,160,0.50) 9%, rgba(224,252,134,0.40) 34%, rgba(210,248,120,0.16) 66%, rgba(206,248,116,0) 100%),
+        linear-gradient(180deg, rgba(212,236,176,0) 0%, rgba(208,234,158,0.30) 2%, rgba(204,232,140,0.68) 5%, rgba(200,232,128,0.92) 8%, #cff26e 12%, #a9e452 18%, #74cb3f 26%, #55b534 39%, #43a02e 55%, #358a2a 71%, #2c7828 86%, #276f26 100%),
+        linear-gradient(180deg, rgba(220,240,252,0) 47%, rgba(220,240,252,0.12) 52%, rgba(224,242,252,0.22) 55.6%, rgba(224,242,252,0.26) 57%, rgba(224,242,252,0.10) 58.6%, rgba(224,242,252,0) 60%),
+        radial-gradient(ellipse 20% 5.33% at 12% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 13% 3.12% at 20% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 24% 5.97% at 44% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 14% 3.11% at 52% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 22% 5.67% at 74% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 12% 2.77% at 83% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 16% 4.12% at 98% 58.4%, rgba(52,92,124,0.96) 0%, rgba(60,102,134,0.95) 72%, rgba(92,132,162,0.72) 90%, rgba(132,168,196,0) 100%),
+        radial-gradient(ellipse 30% 9.33% at 26% 58.2%, rgba(92,132,166,0.94) 0%, rgba(100,140,174,0.92) 72%, rgba(128,162,192,0.68) 90%, rgba(164,192,216,0) 100%),
+        radial-gradient(ellipse 18% 4.96% at 38% 58.2%, rgba(92,132,166,0.94) 0%, rgba(100,140,174,0.92) 72%, rgba(128,162,192,0.68) 90%, rgba(164,192,216,0) 100%),
+        radial-gradient(ellipse 26% 7.86% at 60% 58.2%, rgba(92,132,166,0.94) 0%, rgba(100,140,174,0.92) 72%, rgba(128,162,192,0.68) 90%, rgba(164,192,216,0) 100%),
+        radial-gradient(ellipse 16% 4.27% at 70% 58.2%, rgba(92,132,166,0.94) 0%, rgba(100,140,174,0.92) 72%, rgba(128,162,192,0.68) 90%, rgba(164,192,216,0) 100%),
+        radial-gradient(ellipse 22% 7.04% at 88% 58.2%, rgba(92,132,166,0.94) 0%, rgba(100,140,174,0.92) 72%, rgba(128,162,192,0.68) 90%, rgba(164,192,216,0) 100%),
+        radial-gradient(ellipse 18% 5.28% at 4% 58.2%, rgba(92,132,166,0.94) 0%, rgba(100,140,174,0.92) 72%, rgba(128,162,192,0.68) 90%, rgba(164,192,216,0) 100%);
+    background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 17%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 14%,
+        100% 22%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 43%,
+        100% 44%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+    background-position:
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 65.06%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 68.6%,
+        0% 102.56%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 100%,
+        0% 100%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%,
+        0% 0%;
+}
+
+/* ============================================================================
+   ANIMATED BUBBLES (v2.8) — #app-mount::after carries one seamless bubble strip
+   (background-size 100% 50%, repeat-y) that rises by exactly one strip height per
+   loop so the wrap is invisible. Horizontal sway rides a second keyframe on the
+   same element; both animations stay on the compositor.
+   ============================================================================ */
+#app-mount::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: repeat-y;
+    background-size: 100% 50%;
+    background-image:
+        radial-gradient(circle 3.49px at calc(85.94% - 3.7px) calc(6.97% - 3.92px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.83px at calc(85.94% + 3.27px) calc(6.97% + 3.49px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 10.89px at 85.94% 6.97%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 0.9px at calc(74.21% - 0.96px) calc(8.82% - 1.01px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.81px at 74.21% 8.82%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 5.25px at calc(48.64% - 5.58px) calc(12.06% - 5.9px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 4.26px at calc(48.64% + 4.92px) calc(12.06% + 5.25px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 16.4px at 48.64% 12.06%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 2.17px at calc(52.74% - 2.31px) calc(13.86% - 2.44px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 1.76px at calc(52.74% + 2.04px) calc(13.86% + 2.17px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 6.79px at 52.74% 13.86%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 3.32px at calc(21.12% - 3.53px) calc(16.63% - 3.74px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.7px at calc(21.12% + 3.11px) calc(16.63% + 3.32px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 10.38px at 21.12% 16.63%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 1.23px at calc(42.55% - 1.31px) calc(18.72% - 1.38px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 3.84px at 42.55% 18.72%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 0.82px at calc(89.3% - 0.87px) calc(21.16% - 0.92px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.55px at 89.3% 21.16%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 1.18px at calc(26.29% - 1.25px) calc(24.15% - 1.32px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 3.68px at 26.29% 24.15%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 1.52px at calc(62.28% - 1.61px) calc(26.23% - 1.71px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 4.74px at 62.28% 26.23%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 4.94px at calc(54.09% - 5.25px) calc(28.92% - 5.56px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 4.01px at calc(54.09% + 4.63px) calc(28.92% + 4.94px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 15.44px at 54.09% 28.92%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 2.91px at calc(63.93% - 3.09px) calc(31.57% - 3.27px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.36px at calc(63.93% + 2.73px) calc(31.57% + 2.91px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 9.09px at 63.93% 31.57%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 3.99px at calc(91.58% - 4.24px) calc(33.94% - 4.49px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 3.25px at calc(91.58% + 3.74px) calc(33.94% + 3.99px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 12.48px at 91.58% 33.94%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 2.76px at calc(51.82% - 2.93px) calc(35.82% - 3.1px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.24px at calc(51.82% + 2.58px) calc(35.82% + 2.76px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 8.61px at 51.82% 35.82%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 1.74px at calc(68.08% - 1.85px) calc(38.22% - 1.96px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 1.41px at calc(68.08% + 1.63px) calc(38.22% + 1.74px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 5.44px at 68.08% 38.22%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 3.15px at calc(35.63% - 3.35px) calc(40.46% - 3.55px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 2.56px at calc(35.63% + 2.96px) calc(40.46% + 3.15px), rgba(190, 242, 255, 0.60) 0 38%, rgba(190, 242, 255, 0) 100%),
+        radial-gradient(circle 9.85px at 35.63% 40.46%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%),
+        radial-gradient(circle 1.38px at calc(90.97% - 1.46px) calc(43.57% - 1.55px), rgba(255, 255, 255, 0.95) 0 34%, rgba(255, 255, 255, 0.40) 60%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(circle 4.3px at 90.97% 43.57%, rgba(232, 250, 255, 0.05) 0 50%, rgba(176, 234, 255, 0.10) 66%, rgba(255, 255, 255, 0.30) 83%, rgba(255, 255, 255, 0.72) 93%, rgba(214, 246, 255, 0.50) 97%, rgba(214, 246, 255, 0) 100%);
+    animation: aero-bubble-rise 36s linear infinite, aero-bubble-sway 11s ease-in-out infinite alternate;
+    will-change: translate, transform;
+}
+@keyframes aero-bubble-rise {
+    from { translate: 0 0; }
+    to   { translate: 0 -50%; }
+}
+@keyframes aero-bubble-sway {
+    from { transform: translateX(-12px); }
+    to   { transform: translateX(12px); }
+}
+
+::selection { background: #1b8fe0; color: #ffffff; }
+
+/* --- Discord tokens: a bright aqua-tinted light theme on both appearances - */
+:root,
+:root.theme-dark,
+:root.theme-light,
+.theme-dark,
+.theme-light {
+    color-scheme: light;
+
+    /* typography */
+    --font-primary: "Frutiger", "Frutiger Linotype", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Frutiger", "Frutiger Linotype", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --font-code: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+
+    /* legacy surfaces */
+    --background-primary: var(--aero-glass-chat);
+    --background-secondary: var(--aero-glass-panel);
+    --background-secondary-alt: var(--aero-glass-rail);
+    --background-tertiary: var(--aero-glass-rail);
+    --background-accent: rgba(10, 159, 232, 0.30);
+    --background-floating: var(--aero-glass-float);
+    --background-nested-floating: rgba(250, 254, 255, 0.95);
+    --background-mobile-primary: var(--aero-glass-chat);
+    --background-mobile-secondary: var(--aero-glass-panel);
+    --background-modifier-hover: rgba(0, 110, 180, 0.09);
+    --background-modifier-active: rgba(0, 110, 180, 0.14);
+    --background-modifier-selected: rgba(0, 140, 210, 0.18);
+    --background-modifier-accent: rgba(0, 90, 140, 0.10);
+    --background-mentioned: var(--aero-mentioned);
+    --background-mentioned-hover: var(--aero-mentioned-hover);
+    --background-message-hover: rgba(255, 255, 255, 0.20);
+    --background-message-mentioned: var(--aero-mentioned);
+    --background-scrim: var(--aero-glass-scrim);
+    --custom-channel-members-bg: transparent;
+    --channeltextarea-background: var(--aero-glass-input);
+    --activity-card-background: rgba(255, 255, 255, 0.58);
+    --deprecated-panel-background: var(--aero-glass-panel);
+    --deprecated-card-bg: rgba(255, 255, 255, 0.62);
+    --deprecated-card-editable-bg: rgba(255, 255, 255, 0.72);
+    --deprecated-store-bg: rgba(255, 255, 255, 0.45);
+    --deprecated-quickswitcher-input-background: var(--aero-glass-input);
+    --focus-primary: #00a8ee;
+
+    /* legacy text */
+    --header-primary: var(--aero-ink-strong);
+    --header-secondary: #2c6b8a;
+    --text-normal: var(--aero-ink);
+    --text-muted: var(--aero-ink-soft);
+    --text-link: var(--aero-link);
+    --text-link-low-saturation: #2f8fc9;
+    --text-positive: #147a4b;
+    --text-warning: #9a6200;
+    --text-danger: #c62828;
+    --text-brand: #036e9e;
+    --channels-default: #17506b;
+    --channel-icon: #17506b;
+    --interactive-normal: #13506c;
+    --interactive-hover: #04283c;
+    --interactive-active: #021f30;
+    --interactive-muted: #7ba3b5;
+
+    /* modern surface tokens */
+    --background-base-lowest: var(--aero-glass-rail);
+    --background-base-low: var(--aero-glass-rail);
+    --background-base-lower: var(--aero-glass-panel);
+    --background-surface-high: rgba(246, 252, 255, 0.86);
+    --background-surface-higher: rgba(250, 254, 255, 0.92);
+    --background-surface-highest: rgba(255, 255, 255, 0.96);
+    --bg-base-primary: var(--aero-glass-chat);
+    --bg-base-secondary: var(--aero-glass-panel);
+    --bg-base-tertiary: var(--aero-glass-rail);
+    --bg-surface-overlay: var(--aero-glass-float);
+    --bg-surface-raised: rgba(250, 254, 255, 0.82);
+    --bg-mod-faint: rgba(0, 100, 160, 0.045);
+    --bg-mod-subtle: rgba(0, 100, 160, 0.075);
+    --bg-mod-strong: rgba(0, 100, 160, 0.12);
+    --bg-mod-stronger: rgba(0, 100, 160, 0.18);
+    --bg-brand: var(--aero-blue);
+    --bg-brand-hover: #2cb3f2;
+    --bg-brand-active: #0584c9;
+    --bg-backdrop: var(--aero-glass-scrim);
+    --bg-backdrop-high: rgba(4, 48, 78, 0.55);
+
+    /* glass modifiers, cards, controls — Discord's dark fallbacks for these
+       rendered profile-popout cards and audio pills as charcoal blocks with
+       navy text. Pin every one to light glass. */
+    --background-mod-muted: rgba(255, 255, 255, 0.42);
+    --background-mod-subtle: rgba(255, 255, 255, 0.34);
+    --background-mod-normal: rgba(255, 255, 255, 0.50);
+    --background-mod-strong: rgba(255, 255, 255, 0.64);
+    --background-brand: var(--aero-blue);
+    --background-code: rgba(0, 120, 190, 0.10);
+    --background-code-addition: rgba(30, 170, 80, 0.14);
+    --background-code-deletion: rgba(220, 60, 60, 0.12);
+    --background-feedback-critical: rgba(224, 56, 59, 0.16);
+    --background-feedback-info: rgba(0, 150, 230, 0.14);
+    --background-feedback-positive: rgba(30, 170, 80, 0.16);
+    --background-feedback-warning: rgba(229, 154, 0, 0.18);
+    --background-feedback-notification: #e0383b;
+    --background-feedback-mod-critical: rgba(224, 56, 59, 0.14);
+    --background-feedback-mod-info: rgba(0, 150, 230, 0.12);
+    --background-feedback-mod-positive: rgba(30, 170, 80, 0.14);
+    --background-feedback-mod-warning: rgba(229, 154, 0, 0.16);
+    --card-background-default: rgba(246, 252, 255, 0.86);
+    --card-border-default: rgba(255, 255, 255, 0.60);
+    --card-secondary-bg: rgba(255, 255, 255, 0.55);
+    --card-primary-pressed-bg: rgba(205, 235, 255, 0.90);
+    --card-secondary-pressed-bg: rgba(215, 240, 255, 0.90);
+    --channel-background-default: var(--aero-glass-chat);
+    --chat-background: var(--aero-glass-chat);
+    --modal-background: rgba(244, 252, 255, 0.92);
+    --modal-footer-background: rgba(226, 246, 255, 0.88);
+    --app-frame-background: var(--aero-glass-rail);
+    --badge-common-background: rgba(255, 255, 255, 0.55);
+    --badge-primary-background: var(--aero-blue);
+    --badge-secondary-background: rgba(255, 255, 255, 0.50);
+    --checkbox-background-default: rgba(255, 255, 255, 0.60);
+    --checkbox-background-hover: rgba(255, 255, 255, 0.82);
+    --checkbox-background-active: var(--aero-blue);
+    --checkbox-background-selected-default: var(--aero-blue);
+    --checkbox-background-selected-hover: #2cb3f2;
+    --radio-background-default: rgba(255, 255, 255, 0.60);
+    --radio-background-hover: rgba(255, 255, 255, 0.82);
+    --radio-background-active: var(--aero-blue);
+    --radio-background-selected-default: var(--aero-blue);
+    --radio-background-selected-hover: #2cb3f2;
+    --radio-thumb-background-active: #ffffff;
+    --switch-background-default: rgba(0, 90, 140, 0.22);
+    --switch-background-hover: rgba(0, 90, 140, 0.30);
+    --switch-background-active: var(--aero-blue);
+    --switch-background-selected-default: var(--aero-blue);
+    --switch-background-selected-hover: #2cb3f2;
+    --switch-thumb-background-default: #ffffff;
+    --switch-thumb-background-selected-default: #ffffff;
+    --slider-track-background: rgba(0, 90, 140, 0.18);
+    --slider-indicator-background: var(--aero-blue);
+    --control-brand-foreground: var(--aero-blue);
+    --control-brand-foreground-new: var(--aero-blue);
+    --control-primary-background-default: var(--aero-blue);
+    --control-primary-background-hover: #2cb3f2;
+    --control-primary-background-active: #0584c9;
+    --control-primary-border-default: rgba(255, 255, 255, 0.50);
+    --control-primary-border-hover: rgba(255, 255, 255, 0.70);
+    --control-primary-border-active: rgba(255, 255, 255, 0.40);
+    --control-primary-icon-default: #ffffff;
+    --control-primary-icon-hover: #ffffff;
+    --control-primary-icon-active: #ffffff;
+    --control-primary-text-default: #ffffff;
+    --control-primary-text-hover: #ffffff;
+    --control-primary-text-active: #ffffff;
+    --control-secondary-background-default: rgba(255, 255, 255, 0.55);
+    --control-secondary-background-hover: rgba(255, 255, 255, 0.82);
+    --control-secondary-background-active: rgba(210, 238, 255, 0.90);
+    --control-secondary-border-default: rgba(255, 255, 255, 0.60);
+    --control-secondary-border-hover: rgba(255, 255, 255, 0.80);
+    --control-secondary-border-active: rgba(140, 215, 255, 0.80);
+    --control-secondary-icon-default: #0c425e;
+    --control-secondary-icon-hover: #04283c;
+    --control-secondary-icon-active: #04283c;
+    --control-secondary-text-default: #0c425e;
+    --control-secondary-text-hover: #04283c;
+    --control-secondary-text-active: #04283c;
+    --user-profile-toolbar-background: rgba(255, 255, 255, 0.42);
+    --user-profile-toolbar-border: rgba(255, 255, 255, 0.55);
+    --user-profile-overlay-background: rgba(255, 255, 255, 0.20);
+    --user-profile-overlay-background-hover: rgba(255, 255, 255, 0.34);
+    --user-profile-background-hover: rgba(0, 110, 180, 0.09);
+    --user-profile-border: rgba(255, 255, 255, 0.55);
+    --user-profile-activity-toolbar-background: rgba(255, 255, 255, 0.46);
+    --user-profile-note-background-focus: rgba(255, 255, 255, 0.70);
+    --profile-gradient-note-background: rgba(255, 255, 255, 0.48);
+    --profile-gradient-role-pill-background: rgba(255, 255, 255, 0.55);
+    --profile-gradient-role-pill-border: rgba(255, 255, 255, 0.70);
+    --profile-gradient-section-box: rgba(255, 255, 255, 0.40);
+    --guild-profile-banner-background-default: var(--aero-glass-panel);
+
+    /* modern text tokens */
+    --text-default: var(--aero-ink);
+    --text-strong: var(--aero-ink-strong);
+    --text-subtle: var(--aero-ink-soft);
+    --text-primary: var(--aero-ink-strong);
+    --text-secondary: var(--aero-ink-soft);
+    --text-on-brand: #ffffff;
+
+    /* interactive states */
+    --interactive-text-default: #13506c;
+    --interactive-text-hover: #04283c;
+    --interactive-text-active: #021f30;
+    --interactive-icon-default: #13506c;
+    --interactive-icon-hover: #04283c;
+    --interactive-icon-active: #021f30;
+    --interactive-background-hover: rgba(0, 110, 180, 0.09);
+    --interactive-background-active: rgba(0, 110, 180, 0.14);
+    --interactive-background-selected: rgba(0, 140, 210, 0.18);
+    --interactive-background-default: rgba(0, 110, 180, 0.08);
+
+    /* icon + feedback tokens — unpinned, these fall back to the dark theme's
+       light greys and vanish on light glass (header toolbar, mentions, toasts) */
+    --icon-default: #13506c;
+    --icon-muted: #33647e;
+    --icon-subtle: #23566f;
+    --icon-strong: #04283c;
+    --icon-brand: #0a86c8;
+    --icon-link: #0070c9;
+    --icon-invert: #ffffff;
+    --icon-transparent: transparent;
+    --icon-feedback-critical: #c62828;
+    --icon-feedback-info: #0573a8;
+    --icon-feedback-positive: #178a48;
+    --icon-feedback-warning: #9a6200;
+    --icon-feedback-notification: #e0383b;
+    --icon-status-online: #23a55a;
+    --icon-status-idle: #e0a422;
+    --icon-status-dnd: #e0443b;
+    --icon-status-offline: #6b8ea3;
+    --icon-voice-connected: #178a48;
+    --icon-voice-disconnected: #c62828;
+    --icon-voice-muted: #33647e;
+    --icon-voice-speaking: #178a48;
+    --text-feedback-critical: #a61b1b;
+    --text-feedback-info: #0b6288;
+    --text-feedback-positive: #0d6a36;
+    --text-feedback-warning: #7d4e00;
+    --text-status-online: #127a44;
+    --text-status-idle: #8a5e00;
+    --text-status-dnd: #a61b1b;
+    --text-status-offline: #3e6478;
+    --status-danger: #e0383b;
+    --status-warning: #e59a00;
+    --status-positive: #178a48;
+
+    /* glass borders */
+    --border-faint: rgba(255, 255, 255, 0.30);
+    --border-subtle: rgba(255, 255, 255, 0.52);
+    --border-strong: rgba(255, 255, 255, 0.78);
+    --border-stronger: rgba(0, 90, 140, 0.18);
+    --border-focus: #00a8ee;
+    --border-muted: rgba(255, 255, 255, 0.42);
+    --border-normal: rgba(255, 255, 255, 0.62);
+
+    /* chat */
+    --chat-background-default: var(--aero-glass-chat);
+    --chat-background-hover: rgba(0, 110, 180, 0.055);
+    --chat-border: rgba(255, 255, 255, 0.55);
+    --chat-input-container-background: var(--aero-glass-input);
+    --chat-input-placeholder: var(--aero-ink-faint);
+    --chat-text-default: var(--aero-ink);
+    --chat-text-muted: var(--aero-ink-soft);
+    --chat-text-link: var(--aero-link);
+
+    /* inputs */
+    --input-background: var(--aero-glass-input);
+    --input-background-default: var(--aero-glass-input);
+    --input-text: var(--aero-ink-strong);
+    --input-text-default: var(--aero-ink-strong);
+    --input-placeholder-text: var(--aero-ink-faint);
+
+    /* mentions + message highlight (current client uses -default / -hover) */
+    --mention-background: rgba(0, 170, 240, 0.20);
+    --mention-foreground: #02486c;
+    --message-mentioned-background-default: var(--aero-mentioned);
+    --message-mentioned-background-hover: var(--aero-mentioned-hover);
+    --message-mentioned-background: var(--aero-mentioned);
+    --message-highlight-background-default: rgba(120, 215, 255, 0.22);
+    --message-highlight-background-hover: rgba(120, 215, 255, 0.30);
+
+    /* spoilers */
+    --spoiler-hidden-background: #5ab8e8;
+    --spoiler-hidden-background-hover: #7fcdff;
+    --spoiler-revealed-background: rgba(255, 255, 255, 0.75);
+    --spoiler-revealed-background-hover: rgba(255, 255, 255, 0.90);
+
+    /* radii */
+    --radius-xs: 5px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-round: 9999px;
+
+    /* brand ramp — anchored on the aero blue */
+    --brand-experiment: var(--aero-blue);
+    --brand-experiment-100: #e8f8ff;
+    --brand-experiment-130: #dbf4ff;
+    --brand-experiment-160: #cdf0ff;
+    --brand-experiment-200: #bfebff;
+    --brand-experiment-230: #b0e6ff;
+    --brand-experiment-260: #a0e0ff;
+    --brand-experiment-300: #8fdaff;
+    --brand-experiment-330: #7fd4ff;
+    --brand-experiment-360: #6ecfff;
+    --brand-experiment-400: #4ac2f9;
+    --brand-experiment-430: #36b9f6;
+    --brand-experiment-460: #25b0f2;
+    --brand-experiment-500: #0a9fe8;
+    --brand-experiment-530: #0797df;
+    --brand-experiment-560: #058ad0;
+    --brand-experiment-600: #0479ba;
+    --brand-experiment-630: #0370ad;
+    --brand-experiment-645: #036ba6;
+    --brand-experiment-660: #02669f;
+    --brand-experiment-700: #02588a;
+    --brand-experiment-730: #024d79;
+    --brand-experiment-760: #02436a;
+    --brand-experiment-800: #01385a;
+    --brand-experiment-830: #01304e;
+    --brand-experiment-860: #012942;
+    --brand-experiment-900: #011f33;
+    --brand-500: var(--brand-experiment-500);
+    --brand-560: var(--brand-experiment-560);
+    --brand-600: var(--brand-experiment-600);
+
+    /* info / status */
+    --info-positive-background: rgba(46, 184, 92, 0.16);
+    --info-positive-foreground: #178a48;
+    --info-positive-text: #0d4d2a;
+    --info-warning-background: rgba(255, 190, 40, 0.20);
+    --info-warning-foreground: #a86700;
+    --info-warning-text: #5e3a00;
+    --info-danger-background: rgba(229, 57, 53, 0.14);
+    --info-danger-foreground: #c62828;
+    --info-danger-text: #6b1212;
+    --info-help-background: rgba(0, 160, 233, 0.14);
+    --info-help-foreground: #0573a8;
+    --info-help-text: #053f5c;
+    --status-positive-background: #1fa851;
+    --status-positive-text: #ffffff;
+    --status-warning-background: #e59a00;
+    --status-warning-text: #ffffff;
+    --status-danger-background: #e0383b;
+    --status-danger-text: #ffffff;
+    --status-offline-background: #7b9cab;
+    --status-offline-text: #ffffff;
+    --status-online: #23bf60;
+    --status-idle: #f0a92e;
+    --status-dnd: #e5484d;
+    --status-offline: #8fb3c6;
+    --status-streaming: #7b5cff;
+    --status-speaking: #34d27a;
+    --status-positive: #1fa851;
+
+    /* buttons */
+    --button-secondary-background: rgba(255, 255, 255, 0.55);
+    --button-secondary-background-hover: rgba(255, 255, 255, 0.78);
+    --button-secondary-background-active: rgba(220, 244, 255, 0.90);
+    --button-secondary-background-disabled: rgba(255, 255, 255, 0.30);
+    --button-secondary-text: #0c425e;
+    --button-secondary-text-disabled: #7ca1b3;
+    --button-danger-background: #e0474a;
+    --button-danger-background-hover: #cf383c;
+    --button-danger-background-active: #b92d31;
+    --button-danger-background-disabled: rgba(224, 71, 74, 0.35);
+    --button-danger-text: #ffffff;
+    --button-positive-background: #1fa851;
+    --button-positive-background-hover: #198f44;
+    --button-positive-background-active: #14773a;
+    --button-positive-text: #ffffff;
+
+    /* scrollbars */
+    --scrollbar-thin-thumb: rgba(10, 150, 215, 0.55);
+    --scrollbar-thin-track: rgba(255, 255, 255, 0.14);
+    --scrollbar-auto-thumb: rgba(10, 150, 215, 0.55);
+    --scrollbar-auto-track: rgba(255, 255, 255, 0.14);
+    --scrollbar-auto-scrollbar-color-thumb: rgba(10, 150, 215, 0.55);
+    --scrollbar-auto-scrollbar-color-track: rgba(255, 255, 255, 0.20);
+}
+
+/* ============================================================================
+   1 · GLASS PANES — servers, channel list, chat, member list, user panel
+   Class prefixes are Discord module names; the hash suffix changes per build,
+   the prefix stays put, so these selectors survive updates.
+   ============================================================================ */
+
+/* 1a · deep frosted glass + per-pane tint */
+[class*="guilds_"],
+[class*="sidebar_"],
+[class*="sidebarList_"],
+[class*="chatContent_"],
+[class*="membersWrap_"],
+[class*="panels_"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+[class*="guilds_"]     { background-color: var(--aero-glass-rail) !important; }
+[class*="sidebarList_"]{ background-color: var(--aero-glass-panel) !important; }
+[class*="chatContent_"]{ background-color: var(--aero-glass-chat) !important; }
+[class*="membersWrap_"]{ background-color: var(--aero-glass-panel) !important; }
+[class*="panels_"]     { background-color: var(--aero-glass-panel) !important; }
+
+/* 1b · top sheen + glossy edge highlights (inset ring, no layout shift) */
+[class*="guilds_"],
+[class*="sidebar_"],
+[class*="sidebarList_"],
+[class*="chatContent_"],
+[class*="membersWrap_"],
+[class*="panels_"] {
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.18) 9%, rgba(255, 255, 255, 0) 34%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 1px 0 0 rgba(255, 255, 255, 0.36),
+        inset -1px 0 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.12);
+}
+
+/* 1c · floating user panel gets its own soft drop shadow */
+[class*="panels_"] {
+    border: 1px solid rgba(255, 255, 255, 0.58) !important;
+    border-radius: 14px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.10),
+        0 8px 22px rgba(0, 70, 120, 0.28) !important;
+}
+
+/* 1d · channel sidebar softens its divider lines to glass edges */
+[class*="sidebarList_"] {
+    border-inline-start-color: rgba(255, 255, 255, 0.42) !important;
+    border-top-color: rgba(255, 255, 255, 0.42) !important;
+}
+
+/* 1e · member list is one glass pane — the inner container, scroll body and
+   rows each paint their own tint in stock Discord, stacking to near-opaque.
+   Strip them so the frosted membersWrap shows the sky through the list. */
+[class*="membersWrap_"] [class*="container_"],
+[class*="membersWrap_"] [class*="members_"],
+[class*="membersWrap_"] [class*="membersGroup_"],
+[class*="membersWrap_"] [class*="member_"] {
+    background: transparent !important;
+}
+
+/* 1f · left sidebar — deeper frost: heavier blur, cooler tint, inner bloom */
+[class*="sidebar_"],
+[class*="sidebarList_"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+[class*="sidebarList_"] {
+    background-color: var(--aero-glass-sidebar) !important;
+    background-image:
+        radial-gradient(130% 44% at 22% 0%, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 64%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.20) 10%, rgba(255, 255, 255, 0) 36%) !important;
+}
+
+/* 1g · right member pane — lighter tint, bigger blur so the sky reads through */
+[class*="membersWrap_"] {
+    background-color: var(--aero-glass-members) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* 1h · panel depth — soft shadow along each seam between the panes
+   (replaces the shared 1b ring with per-pane edge shadows) */
+[class*="guilds_"] {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 1px 0 0 rgba(255, 255, 255, 0.36),
+        inset -1px 0 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.12),
+        inset -14px 0 18px -14px rgba(0, 70, 130, 0.34);
+}
+[class*="sidebar_"],
+[class*="sidebarList_"] {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 1px 0 0 rgba(255, 255, 255, 0.36),
+        inset -1px 0 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.12),
+        inset -14px 0 18px -14px rgba(0, 70, 130, 0.30);
+}
+[class*="chatContent_"] {
+    box-shadow:
+        inset 16px 0 22px -18px rgba(0, 70, 130, 0.32),
+        inset -14px 0 20px -16px rgba(0, 70, 130, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.10);
+}
+[class*="membersWrap_"] {
+    box-shadow:
+        inset 14px 0 20px -16px rgba(0, 70, 130, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset -1px 0 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.12);
+}
+
+/* 1i · chat header — vertical gloss gradient over the top band of the chat
+   pane; lands on the header row whether Discord draws a floating title or
+   a solid bar (class hashes move between builds, the pane prefix does not) */
+[class*="chatContent_"] {
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0, rgba(222, 246, 255, 0.40) 30px, rgba(170, 226, 255, 0.16) 54px, rgba(255, 255, 255, 0) 92px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.18) 9%, rgba(255, 255, 255, 0) 34%) !important;
+}
+
+/* 1j · server rail — glass sheen instead of a flat slab; the vista's sky,
+   clouds and hills now show straight through it */
+[class*="guilds_"] {
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 40%, rgba(255, 255, 255, 0.02) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.10) 16%, rgba(255, 255, 255, 0) 48%) !important;
+}
+
+/* 1k · channel header bar (live build: container_<hash> with a direct
+   upperContainer_<hash> child) — gloss gradient, glass hairline, and dark
+   toolbar icons: --icon-muted/subtle/strong were unpinned and fell back to
+   dark-theme light grey, which washed out on the light glass */
+div[class*="container_"]:has(> [class*="upperContainer_"]) {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(214, 242, 255, 0.42) 48%, rgba(170, 224, 252, 0.24) 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.62) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -10px 16px -12px rgba(0, 80, 140, 0.26),
+        0 2px 8px rgba(0, 80, 150, 0.10) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+[class*="toolbar_"] [class*="iconWrapper_"] svg,
+[class*="upperContainer_"] [class*="toolbar_"] [class*="icon_"] {
+    color: #123f5a !important;
+}
+[class*="toolbar_"] [class*="clickable_"]:hover [class*="icon_"] {
+    color: #052c42 !important;
+}
+
+/* ============================================================================
+   2 · SELECTED CHANNEL PILL — glossy aqua pill with a white gloss band
+   ============================================================================ */
+[class*="sidebar_"] [class*="selected_"],
+[class*="sidebar_"] [class*="interactiveSelected"],
+[class*="sidebarList_"] [class*="selected_"],
+[class*="sidebarList_"] [class*="interactiveSelected"] {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.30) 42%, rgba(255, 255, 255, 0) 43%),
+        linear-gradient(180deg, #74d4ff 0%, #2a9fe8 22%, #0b7cc6 54%, #0a70b5 100%) !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 -1px 0 rgba(0, 60, 110, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.45),
+        0 4px 14px rgba(0, 90, 160, 0.34);
+    text-shadow: 0 1px 1px rgba(0, 55, 95, 0.50);
+    transition: filter 0.12s ease, box-shadow 0.12s ease;
+}
+[class*="sidebar_"] [class*="selected_"]:hover,
+[class*="sidebar_"] [class*="interactiveSelected"]:hover,
+[class*="sidebarList_"] [class*="selected_"]:hover,
+[class*="sidebarList_"] [class*="interactiveSelected"]:hover {
+    filter: brightness(1.07) saturate(1.06);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(0, 60, 110, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.60),
+        0 0 16px rgba(110, 215, 255, 0.75),
+        0 4px 14px rgba(0, 90, 160, 0.36);
+}
+[class*="sidebar_"] [class*="selected_"] *,
+[class*="sidebar_"] [class*="interactiveSelected"] *,
+[class*="sidebarList_"] [class*="selected_"] *,
+[class*="sidebarList_"] [class*="interactiveSelected"] * {
+    color: #ffffff !important;
+}
+
+/* 2b · channel rows — smooth hover glide with an aqua wash and a left-lit
+   bar. Channel rows are anchors (/channels/<guild>/<id>) or list items
+   carrying data-list-item-id="channels___<id>"; both are matched. */
+[class*="sidebar_"] a[href^="/channels/"],
+[class*="sidebarList_"] a[href^="/channels/"],
+[class*="sidebar_"] [data-list-item-id^="channels___"],
+[class*="sidebarList_"] [data-list-item-id^="channels___"] {
+    border-radius: 10px;
+    transform-origin: left center;
+    transition:
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1.15),
+        color 0.18s ease;
+}
+[class*="sidebar_"] a[href^="/channels/"]:hover:not([class*="selected_"]):not([class*="interactiveSelected"]),
+[class*="sidebarList_"] a[href^="/channels/"]:hover:not([class*="selected_"]):not([class*="interactiveSelected"]),
+[class*="sidebar_"] [data-list-item-id^="channels___"]:hover:not([class*="selected_"]):not([class*="interactiveSelected"]),
+[class*="sidebarList_"] [data-list-item-id^="channels___"]:hover:not([class*="selected_"]):not([class*="interactiveSelected"]) {
+    background-image: linear-gradient(90deg, rgba(130, 214, 255, 0.44) 0%, rgba(180, 232, 255, 0.22) 58%, rgba(255, 255, 255, 0.08) 100%) !important;
+    box-shadow:
+        inset 3px 0 0 rgba(10, 159, 232, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 2px 8px rgba(0, 90, 160, 0.20);
+    color: var(--aero-ink-strong) !important;
+}
+[class*="sidebar_"] a[href^="/channels/"]:hover:not([class*="selected_"]):not([class*="interactiveSelected"]),
+[class*="sidebarList_"] a[href^="/channels/"]:hover:not([class*="selected_"]):not([class*="interactiveSelected"]) {
+    transform: translateX(2px);
+}
+[class*="sidebar_"] a[href^="/channels/"]:hover:not([class*="selected_"]) *,
+[class*="sidebarList_"] a[href^="/channels/"]:hover:not([class*="selected_"]) * {
+    color: var(--aero-ink-strong) !important;
+}
+
+/* ============================================================================
+   3 · BUTTONS — Windows Vista Aero glossy primary button
+   ============================================================================ */
+button[class*="lookFilled"][class*="colorBrand"] {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.42) 46%, rgba(255, 255, 255, 0.04) 47%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(180deg, #8de0ff 0%, #38bdf8 16%, #0b7cc6 52%, #0a72b8 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.70) !important;
+    border-radius: 10px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -2px 0 rgba(0, 70, 120, 0.28),
+        0 0 0 1px rgba(0, 90, 150, 0.22),
+        0 4px 14px rgba(0, 120, 200, 0.38) !important;
+    text-shadow: 0 1px 1px rgba(0, 60, 110, 0.50);
+    transition: filter 0.12s ease, box-shadow 0.12s ease, transform 0.06s ease;
+}
+button[class*="lookFilled"][class*="colorBrand"]:hover {
+    filter: brightness(1.08) saturate(1.05);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -2px 0 rgba(0, 70, 120, 0.28),
+        0 0 0 1px rgba(120, 215, 255, 0.60),
+        0 0 18px rgba(100, 205, 255, 0.80),
+        0 4px 16px rgba(0, 120, 200, 0.40) !important;
+}
+button[class*="lookFilled"][class*="colorBrand"]:active {
+    transform: translateY(1px);
+    filter: brightness(0.92) saturate(1.02);
+    box-shadow:
+        inset 0 2px 6px rgba(0, 45, 85, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.20),
+        0 1px 2px rgba(0, 90, 150, 0.30) !important;
+}
+
+/* 3b · send button — slow diagonal gloss sweep (also rides any brand-filled
+   button). Paused when the send button is in its disabled state. */
+@keyframes aero-send-shine {
+    0%   { transform: translateX(-180%) skewX(-22deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    42%  { opacity: 0.9; }
+    58%  { transform: translateX(320%) skewX(-22deg); opacity: 0; }
+    100% { transform: translateX(320%) skewX(-22deg); opacity: 0; }
+}
+button[class*="sendButton"],
+button[class*="lookFilled"][class*="colorBrand"] {
+    position: relative;
+    overflow: hidden;
+}
+button[class*="sendButton"]::before,
+button[class*="lookFilled"][class*="colorBrand"]::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 42%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 38%, rgba(255, 255, 255, 0.92) 50%, rgba(255, 255, 255, 0.45) 62%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-180%) skewX(-22deg);
+    animation: aero-send-shine 4.2s ease-in-out infinite;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;
+}
+button[class*="sendButton"][class*="Disabled"]::before,
+button[class*="lookFilled"][class*="colorBrand"]:disabled::before {
+    animation: none;
+    opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    button[class*="sendButton"]::before,
+    button[class*="lookFilled"][class*="colorBrand"]::before {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+/* ============================================================================
+   4 · CHAT — glass message bubbles, pale-green mentions, hover, code blocks
+   ============================================================================ */
+[class*="cozy_"] {
+    margin: 2px 10px 2px 8px;
+    border-radius: 14px;
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.13) 46%, rgba(255, 255, 255, 0.05) 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+[class*="cozy_"]:hover {
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 46%, rgba(255, 255, 255, 0.08) 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 0 0 1px rgba(140, 215, 255, 0.55),
+        0 2px 10px rgba(0, 80, 140, 0.18);
+}
+
+/* pale-green mention highlight (token + class fallback) */
+[class*="cozy_"][class*="mentioned"],
+[class*="wrapper_"][class*="mentioned"] {
+    background-color: var(--aero-mentioned) !important;
+    box-shadow:
+        inset 3px 0 0 #4cae52,
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 0 0 1px rgba(120, 210, 120, 0.45) !important;
+}
+[class*="cozy_"][class*="mentioned"]:hover,
+[class*="wrapper_"][class*="mentioned"]:hover {
+    background-color: var(--aero-mentioned-hover) !important;
+    box-shadow:
+        inset 3px 0 0 #3f9e46,
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 0 0 1px rgba(105, 200, 105, 0.65),
+        0 2px 10px rgba(40, 120, 60, 0.22) !important;
+}
+
+/* deep-blue glass code blocks (keeps syntax colors readable) */
+pre {
+    background:
+        linear-gradient(180deg, rgba(140, 220, 255, 0.16) 0%, rgba(140, 220, 255, 0) 22%),
+        rgba(5, 31, 52, 0.88) !important;
+    border: 1px solid rgba(160, 225, 255, 0.38);
+    border-radius: 12px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 4px 12px rgba(0, 70, 120, 0.24);
+    color: #e8f7ff !important;
+}
+.theme-light pre {
+    background: rgba(255, 255, 255, 0.78) !important;
+    color: #05344f !important;
+}
+code.inline {
+    background: rgba(0, 140, 210, 0.14) !important;
+    color: #06405f !important;
+    border: 1px solid rgba(0, 140, 210, 0.18);
+    border-radius: 6px;
+    padding: 0 4px;
+    font-family: var(--font-code);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* glossy aqua mention pill — discord renders mentions as span.wrapper_<hash>
+   inside the message content; the class prefix is stable across builds */
+[class*="messageContent_"] span[class*="wrapper_"],
+[class*="markup_"] span[class*="wrapper_"],
+[class*="repliedTextContent_"] span[class*="wrapper_"] {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.26) 48%, rgba(255, 255, 255, 0) 50%),
+        linear-gradient(180deg, #c8f0ff 0%, #9fe4ff 34%, #6fd2ff 66%, #43bbf5 100%) !important;
+    color: #02486c !important;
+    border: 1px solid rgba(255, 255, 255, 0.74);
+    border-radius: 6px;
+    padding: 0 4px;
+    font-weight: 600;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(0, 90, 150, 0.16),
+        0 1px 3px rgba(0, 90, 150, 0.24);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.60);
+    transition: filter 0.1s ease, box-shadow 0.1s ease;
+}
+[class*="messageContent_"] span[class*="wrapper_"]:hover,
+[class*="markup_"] span[class*="wrapper_"]:hover,
+[class*="repliedTextContent_"] span[class*="wrapper_"]:hover {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.20) 46%, rgba(255, 255, 255, 0) 50%),
+        linear-gradient(180deg, #9fe4ff 0%, #62c9fb 38%, #2aa8ee 74%, #0e8ad4 100%) !important;
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 10px rgba(110, 215, 255, 0.70),
+        0 1px 4px rgba(0, 90, 150, 0.30);
+    text-shadow: 0 1px 1px rgba(0, 55, 95, 0.45);
+}
+
+/* 4b · voice messages + audio attachments — stock dark styling painted the
+   pill from --background-mod-subtle (charcoal fallback) and drew the
+   waveform in --interactive-text-active (navy). Repaint as frosted aqua
+   glass with an aero-blue waveform; the canvas reads its colour from CSS
+   `color`, so overriding color recolours every bar. */
+[class*="container_seLrDE"],
+[class*="cozy_"] [class*="container_"]:has([class*="waveform_"]) {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(224, 246, 255, 0.46) 48%, rgba(196, 236, 255, 0.36) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.84) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(0, 80, 140, 0.12),
+        0 3px 10px rgba(0, 80, 150, 0.16) !important;
+    color: #0b7cc6 !important;
+}
+[class*="container_seLrDE"] [class*="waveform_"],
+[class*="cozy_"] [class*="container_"]:has([class*="waveform_"]) [class*="waveform_"],
+[class*="cozy_"] [class*="waveform_"],
+[class*="canvas_6oHqIH"],
+[class*="waveform_bWT6VE"],
+[class*="waveform_E0Lm4d"] {
+    color: #0b7cc6 !important;
+}
+[class*="container_seLrDE"] [class*="duration_"],
+[class*="cozy_"] [class*="container_"]:has([class*="waveform_"]) [class*="duration_"] {
+    color: #0c4a6e !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+[class*="playing_seLrDE"] [class*="duration_"] {
+    color: #052c42 !important;
+}
+[class*="playing_seLrDE"] [class*="volumeButtonIcon_"] {
+    color: #0b7cc6 !important;
+}
+
+/* ============================================================================
+   5 · SERVERS, AVATARS, PRESENCE
+   ============================================================================ */
+
+/* server icons: glossy ring + lift; selected server gets an aqua halo */
+[class*="guilds_"] [class*="mainGuildImage_"],
+[class*="guilds_"] [class*="mainIcon_"] {
+    border-radius: 16px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.62),
+        0 0 0 2px rgba(10, 159, 232, 0.20),
+        0 3px 8px rgba(0, 60, 110, 0.30);
+    filter: saturate(1.08) brightness(1.04);
+    transition: box-shadow 0.14s ease, filter 0.14s ease;
+}
+[class*="guilds_"] [class*="mainGuildImage_"]:hover,
+[class*="guilds_"] [class*="mainIcon_"]:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.80),
+        0 0 0 1px rgba(255, 255, 255, 0.85),
+        0 0 0 2px rgba(10, 159, 232, 0.35),
+        0 0 14px rgba(110, 215, 255, 0.70),
+        0 3px 10px rgba(0, 60, 110, 0.34);
+}
+[class*="guilds_"] [class*="selected_"] [class*="mainGuildImage_"],
+[class*="guilds_"] [class*="selected_"] [class*="mainIcon_"],
+[class*="guilds_"] [class*="mainGuildImage_"][class*="selected_"],
+[class*="guilds_"] [class*="mainIcon_"][class*="selected_"] {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 0 0 2px rgba(255, 255, 255, 0.95),
+        0 0 18px 3px rgba(120, 220, 255, 0.90),
+        0 4px 12px rgba(0, 70, 140, 0.40);
+}
+
+/* modern guild rail (2026 build): the server icon lives in circleIconButton_<hash>
+   inside listItemWrapper_<hash>; selected state is a class on the wrapper and/or
+   the button itself. Round ring + aqua halo around the active server. */
+[class*="guilds_"] [class*="circleIconButton_"] {
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.55),
+        0 2px 6px rgba(0, 60, 110, 0.28);
+    transition: box-shadow 0.14s ease, filter 0.14s ease;
+}
+[class*="guilds_"] [class*="circleIconButton_"]:hover {
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.85),
+        0 0 12px rgba(110, 215, 255, 0.70),
+        0 2px 8px rgba(0, 60, 110, 0.32);
+}
+[class*="guilds_"] [class*="selected_"] [class*="circleIconButton_"],
+[class*="guilds_"] [class*="circleIconButton_"][class*="selected_"],
+[class*="guilds_"] [class*="listItemWrapper_"][class*="selected_"] [class*="circleIconButton_"] {
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.92),
+        0 0 16px 2px rgba(110, 215, 255, 0.85),
+        0 3px 10px rgba(0, 70, 140, 0.36);
+}
+
+/* the avatar inside the ring is masked by an SVG BlobMask squircle (40px blob
+   path) while the ring above is a true circle — square-ish corners poke out of
+   the round outline. Round the inner content (img server icons and the letter
+   childWrapper) so the silhouette matches the circular ring. */
+[class*="guilds_"] [class*="circleIconButton_"] img[class*="icon_"],
+[class*="guilds_"] [class*="circleIconButton_"] [class*="childWrapper"] {
+    border-radius: 50% !important;
+}
+
+/* avatars: reflective glass ring */
+[class*="avatar_"] {
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.78),
+        0 0 0 3px rgba(10, 159, 232, 0.34),
+        0 2px 6px rgba(0, 70, 120, 0.26);
+}
+
+/* presence: status orbs get a gloss pass + saturation lift; the colour stays
+   whatever Discord's inline style set (online/idle/dnd/offline). The orb is a
+   masked div (mask_<hash> > status_<hash>), so an inset highlight rides its shape. */
+[class*="mask_"] > [class*="status_"] {
+    /* glossy orb: bright specular dot up-left, soft bounce down-right,
+       saturation lift — inline background-color still supplies the hue */
+    background-image:
+        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.96) 0 15%, rgba(255, 255, 255, 0.42) 32%, rgba(255, 255, 255, 0) 56%),
+        radial-gradient(circle at 70% 86%, rgba(255, 255, 255, 0.34) 0 16%, rgba(255, 255, 255, 0) 52%) !important;
+    filter: saturate(1.35) brightness(1.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -1px 1px rgba(0, 45, 80, 0.34),
+        0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+/* speaking ring: white rim + green aura on the active speaker */
+[class*="speaking_"] {
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.85),
+        0 0 12px 2px rgba(52, 210, 122, 0.75) !important;
+}
+
+/* offline members: stock dims the whole row to opacity .3, which is
+   unreadable on light glass — keep them clearly legible, hover full */
+[class*="membersWrap_"] [class*="offline_"] {
+    opacity: 0.82 !important;
+}
+[class*="membersWrap_"] [class*="offline_"]:hover {
+    opacity: 1 !important;
+}
+[class*="membersWrap_"] [class*="member_"] {
+    border-radius: 8px;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+/* ============================================================================
+   6 · BADGES, TOOLTIP, SCROLLBARS, INPUT
+   ============================================================================ */
+
+/* glossy red notification orbs + sidebar mention dots
+   (numberBadge_lMvXrQ lives in the base-badge module; the hash moves per build,
+   the numberBadge prefix is the stable half — remove an existing class prefix
+   if Discord renames the component) */
+[class*="numberBadge"] {
+    background:
+        radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(180deg, #ff8a85 0%, #e53935 45%, #c62828 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.70),
+        0 0 0 1px rgba(160, 20, 20, 0.28),
+        0 0 10px rgba(255, 80, 70, 0.50),
+        0 2px 6px rgba(160, 20, 20, 0.45);
+}
+[class*="iconBadgeStyleImportant"] {
+    background:
+        radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0) 50%),
+        linear-gradient(180deg, #ff8a85 0%, #e53935 45%, #c62828 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.60),
+        0 0 6px rgba(255, 80, 70, 0.55),
+        0 1px 3px rgba(160, 20, 20, 0.40);
+}
+
+/* light glass tooltip */
+[role="tooltip"] {
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 10px 26px rgba(0, 70, 120, 0.40);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* custom aqua scrollbar — slimmer and quieter so it stops carving a bright
+   stripe through the channel list and member pane the operator circled */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(190, 238, 255, 0.90) 0%, rgba(96, 200, 246, 0.88) 22%, rgba(24, 160, 222, 0.86) 55%, rgba(12, 124, 198, 0.86) 100%) !important;
+    background-clip: padding-box !important;
+    border: 2px solid rgba(255, 255, 255, 0.46) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d3f4ff 0%, #7bd6ff 25%, #22a8e8 60%, #0f86d2 100%) !important;
+    background-clip: padding-box !important;
+    border-color: rgba(255, 255, 255, 0.80) !important;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* narrow panes get a slimmer, brighter-free thumb */
+[class*="sidebarList_"] ::-webkit-scrollbar,
+[class*="membersWrap_"] ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+[class*="sidebarList_"] ::-webkit-scrollbar-thumb,
+[class*="membersWrap_"] ::-webkit-scrollbar-thumb {
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    background: linear-gradient(180deg, rgba(170, 224, 250, 0.70), rgba(16, 130, 200, 0.68)) !important;
+    background-clip: padding-box !important;
+}
+[class*="sidebarList_"] ::-webkit-scrollbar-track,
+[class*="membersWrap_"] ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* message input: brighter glass with a focus glow */
+[class*="channelTextArea_"] {
+    background-color: var(--aero-glass-input) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(0, 90, 140, 0.10),
+        0 4px 14px rgba(0, 80, 150, 0.18) !important;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+[class*="channelTextArea_"]:focus-within {
+    border-color: rgba(120, 215, 255, 0.90) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 0 0 3px rgba(80, 190, 250, 0.30),
+        0 4px 16px rgba(0, 100, 180, 0.22) !important;
+}
+
+/* ============================================================================
+   7 · PROFILE POPOUT + CARDS — light frosted glass
+   Stock Discord themed the popout cards from dark tokens that this theme
+   did not pin (--background-mod-*, --card-*, --control-*), so cards sat as
+   charcoal blocks with navy text. Tokens are pinned in :root above; these
+   rules are the explicit glass skin on the popout shells and cards.
+   ============================================================================ */
+[class*="outer_P1YEjQ"],
+.user-profile-popout,
+.user-profile-modal-v2,
+.user-profile-sidebar {
+    background: linear-gradient(180deg, rgba(250, 254, 255, 0.92) 0%, rgba(230, 247, 255, 0.88) 100%) !important;
+    color: var(--text-default) !important;
+    border: 1px solid rgba(255, 255, 255, 0.82) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 12px 34px rgba(0, 70, 120, 0.34) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+[class*="outer_P1YEjQ"] [class*="card_"],
+[class*="outer_P1YEjQ"] [class*="orbWallet"],
+[class*="user-profile-popout"] [class*="card_"],
+[class*="user-profile-popout"] [class*="orbWallet"],
+[class*="orbWalletPrimaryCard_"],
+[class*="orbWalletBlackFridayCardWrapper_"],
+[class*="orbWalletNitroUpsellCard_"] {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(226, 246, 255, 0.62) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.80) !important;
+    border-radius: 14px !important;
+    color: var(--text-default) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(0, 80, 140, 0.08),
+        0 2px 10px rgba(0, 80, 150, 0.14) !important;
+}
+/* profile action rows (Switch Accounts, Copy User ID, …) */
+[class*="outer_P1YEjQ"] [class*="item_"],
+[class*="user-profile-popout"] [class*="item_"] {
+    color: var(--text-default) !important;
+    border-radius: 10px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+[class*="outer_P1YEjQ"] [class*="item_"]:hover,
+[class*="user-profile-popout"] [class*="item_"]:hover {
+    background-color: rgba(0, 120, 200, 0.10) !important;
+    color: var(--aero-ink-strong) !important;
+}
