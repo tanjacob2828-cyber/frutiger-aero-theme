@@ -1,7 +1,7 @@
 /**
  * @name Frutiger Aero
  * @author V
- * @version 2.8.0
+ * @version 2.9.0
  * @description Glass, sky, hills, luminous grass and drifting bubbles — Vista-era Aero on Discord.
  * @website https://vencord.dev
  */
@@ -1011,7 +1011,11 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
 [class*="membersWrap_"]{ background-color: var(--aero-glass-panel) !important; }
 [class*="panels_"]     { background-color: var(--aero-glass-panel) !important; }
 
-/* 1b · top sheen + glossy edge highlights (inset ring, no layout shift) */
+/* 1b · glass surface (v2.9) — every pane stacks four soft layers over its
+   tint: a white specular that dies inside the top few pixels, a diagonal
+   sheen sliding out of the upper-left, a cyan bloom tucked under the top
+   edge, and a cool foot that grounds the bottom. Alphas stay low so the
+   vista keeps reading through the glass. */
 [class*="guilds_"],
 [class*="sidebar_"],
 [class*="sidebarList_"],
@@ -1019,28 +1023,33 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
 [class*="membersWrap_"],
 [class*="panels_"] {
     background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.18) 9%, rgba(255, 255, 255, 0) 34%) !important;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0px, rgba(255, 255, 255, 0.13) 1px, rgba(255, 255, 255, 0.04) 10px, rgba(255, 255, 255, 0) 26px),
+        linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 22%, rgba(255, 255, 255, 0) 48%),
+        radial-gradient(110% 42% at 10% -6%, rgba(127, 220, 255, 0.26), rgba(127, 220, 255, 0) 62%),
+        linear-gradient(0deg, rgba(8, 96, 160, 0.10) 0%, rgba(8, 96, 160, 0) 26%) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        inset 1px 0 0 rgba(255, 255, 255, 0.36),
-        inset -1px 0 0 rgba(255, 255, 255, 0.26),
-        inset 0 -1px 0 rgba(0, 72, 120, 0.12);
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 0 22px rgba(186, 238, 255, 0.10),
+        inset 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset -1px 0 0 rgba(255, 255, 255, 0.20),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.10);
 }
 
-/* 1c · floating user panel gets its own soft drop shadow */
+/* 1c · floating user panel gets its own soft drop shadow + inner glow */
 [class*="panels_"] {
-    border: 1px solid rgba(255, 255, 255, 0.58) !important;
+    border: 1px solid rgba(255, 255, 255, 0.46) !important;
     border-radius: 14px !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(0, 72, 120, 0.10),
-        0 8px 22px rgba(0, 70, 120, 0.28) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        inset 0 0 18px rgba(186, 238, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.08),
+        0 8px 22px rgba(0, 70, 120, 0.26) !important;
 }
 
 /* 1d · channel sidebar softens its divider lines to glass edges */
 [class*="sidebarList_"] {
-    border-inline-start-color: rgba(255, 255, 255, 0.42) !important;
-    border-top-color: rgba(255, 255, 255, 0.42) !important;
+    border-inline-start-color: rgba(255, 255, 255, 0.32) !important;
+    border-top-color: rgba(255, 255, 255, 0.32) !important;
 }
 
 /* 1e · member list is one glass pane — the inner container, scroll body and
@@ -1062,8 +1071,10 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
 [class*="sidebarList_"] {
     background-color: var(--aero-glass-sidebar) !important;
     background-image:
-        radial-gradient(130% 44% at 22% 0%, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 64%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.20) 10%, rgba(255, 255, 255, 0) 36%) !important;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0px, rgba(255, 255, 255, 0.13) 1px, rgba(255, 255, 255, 0.04) 10px, rgba(255, 255, 255, 0) 26px),
+        linear-gradient(122deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 20%, rgba(255, 255, 255, 0) 46%),
+        radial-gradient(120% 46% at 18% -8%, rgba(127, 220, 255, 0.28), rgba(127, 220, 255, 0) 64%),
+        linear-gradient(0deg, rgba(8, 96, 160, 0.10) 0%, rgba(8, 96, 160, 0) 28%) !important;
 }
 
 /* 1g · right member pane — lighter tint, bigger blur so the sky reads through */
@@ -1077,34 +1088,38 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
    (replaces the shared 1b ring with per-pane edge shadows) */
 [class*="guilds_"] {
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        inset 1px 0 0 rgba(255, 255, 255, 0.36),
-        inset -1px 0 0 rgba(255, 255, 255, 0.26),
-        inset 0 -1px 0 rgba(0, 72, 120, 0.12),
-        inset -14px 0 18px -14px rgba(0, 70, 130, 0.34);
+        inset 0 1px 0 rgba(255, 255, 255, 0.70),
+        inset 1px 0 0 rgba(255, 255, 255, 0.30),
+        inset -1px 0 0 rgba(255, 255, 255, 0.20),
+        inset 0 0 24px rgba(186, 238, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.10),
+        inset -14px 0 18px -14px rgba(0, 70, 130, 0.32);
 }
 [class*="sidebar_"],
 [class*="sidebarList_"] {
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        inset 1px 0 0 rgba(255, 255, 255, 0.36),
-        inset -1px 0 0 rgba(255, 255, 255, 0.26),
-        inset 0 -1px 0 rgba(0, 72, 120, 0.12),
-        inset -14px 0 18px -14px rgba(0, 70, 130, 0.30);
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset -1px 0 0 rgba(255, 255, 255, 0.20),
+        inset 0 0 24px rgba(186, 238, 255, 0.10),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.10),
+        inset -14px 0 18px -14px rgba(0, 70, 130, 0.28);
 }
 [class*="chatContent_"] {
     box-shadow:
-        inset 16px 0 22px -18px rgba(0, 70, 130, 0.32),
-        inset -14px 0 20px -16px rgba(0, 70, 130, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.90),
-        inset 0 -1px 0 rgba(0, 72, 120, 0.10);
+        inset 16px 0 22px -18px rgba(0, 70, 130, 0.30),
+        inset -14px 0 20px -16px rgba(0, 70, 130, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.74),
+        inset 0 0 26px rgba(186, 238, 255, 0.11),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.08);
 }
 [class*="membersWrap_"] {
     box-shadow:
-        inset 14px 0 20px -16px rgba(0, 70, 130, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        inset -1px 0 0 rgba(255, 255, 255, 0.26),
-        inset 0 -1px 0 rgba(0, 72, 120, 0.12);
+        inset 14px 0 20px -16px rgba(0, 70, 130, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.70),
+        inset -1px 0 0 rgba(255, 255, 255, 0.20),
+        inset 0 0 24px rgba(186, 238, 255, 0.10),
+        inset 0 -1px 0 rgba(0, 72, 120, 0.10);
 }
 
 /* 1i · chat header — vertical gloss gradient over the top band of the chat
@@ -1112,16 +1127,20 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
    a solid bar (class hashes move between builds, the pane prefix does not) */
 [class*="chatContent_"] {
     background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0, rgba(222, 246, 255, 0.40) 30px, rgba(170, 226, 255, 0.16) 54px, rgba(255, 255, 255, 0) 92px),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.18) 9%, rgba(255, 255, 255, 0) 34%) !important;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0, rgba(222, 246, 255, 0.30) 30px, rgba(170, 226, 255, 0.12) 54px, rgba(255, 255, 255, 0) 92px),
+        linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 22%, rgba(255, 255, 255, 0) 48%),
+        radial-gradient(90% 36% at 8% -6%, rgba(127, 220, 255, 0.24), rgba(127, 220, 255, 0) 62%),
+        linear-gradient(0deg, rgba(8, 96, 160, 0.10) 0%, rgba(8, 96, 160, 0) 24%) !important;
 }
 
 /* 1j · server rail — glass sheen instead of a flat slab; the vista's sky,
    clouds and hills now show straight through it */
 [class*="guilds_"] {
     background-image:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 40%, rgba(255, 255, 255, 0.02) 100%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.10) 16%, rgba(255, 255, 255, 0) 48%) !important;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0px, rgba(255, 255, 255, 0.12) 1px, rgba(255, 255, 255, 0.03) 10px, rgba(255, 255, 255, 0) 26px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.02) 100%),
+        radial-gradient(140% 34% at 0% -4%, rgba(127, 220, 255, 0.26), rgba(127, 220, 255, 0) 64%),
+        linear-gradient(0deg, rgba(8, 96, 160, 0.10) 0%, rgba(8, 96, 160, 0) 26%) !important;
 }
 
 /* 1k · channel header bar (live build: container_<hash> with a direct
@@ -1130,12 +1149,13 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
    dark-theme light grey, which washed out on the light glass */
 div[class*="container_"]:has(> [class*="upperContainer_"]) {
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(214, 242, 255, 0.42) 48%, rgba(170, 224, 252, 0.24) 100%) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.62) !important;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(214, 242, 255, 0.32) 48%, rgba(170, 224, 252, 0.18) 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.46) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -10px 16px -12px rgba(0, 80, 140, 0.26),
-        0 2px 8px rgba(0, 80, 150, 0.10) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.82),
+        inset 0 0 14px rgba(186, 238, 255, 0.16),
+        inset 0 -10px 16px -12px rgba(0, 80, 140, 0.24),
+        0 2px 8px rgba(0, 80, 150, 0.09) !important;
     backdrop-filter: blur(4px) saturate(1.25);
     -webkit-backdrop-filter: blur(4px) saturate(1.25);
 }
@@ -1584,10 +1604,11 @@ code.inline {
 
 /* light glass tooltip */
 [role="tooltip"] {
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.66);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 10px 26px rgba(0, 70, 120, 0.40);
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 0 12px rgba(186, 238, 255, 0.14),
+        0 10px 26px rgba(0, 70, 120, 0.36);
     backdrop-filter: blur(3px) saturate(1.15);
     -webkit-backdrop-filter: blur(3px) saturate(1.15);
 }
@@ -1630,24 +1651,30 @@ code.inline {
     background: rgba(255, 255, 255, 0.06);
 }
 
-/* message input: brighter glass with a focus glow */
+/* message input: brighter glass with layered reflections and a focus glow */
 [class*="channelTextArea_"] {
     background-color: var(--aero-glass-input) !important;
-    backdrop-filter: blur(4px) saturate(1.25);
-    -webkit-backdrop-filter: blur(4px) saturate(1.25);
-    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0px, rgba(255, 255, 255, 0.12) 1px, rgba(255, 255, 255, 0) 22px),
+        linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 46%),
+        radial-gradient(120% 50% at 12% -10%, rgba(127, 220, 255, 0.22), rgba(127, 220, 255, 0) 62%) !important;
+    backdrop-filter: blur(3px) saturate(1.2);
+    -webkit-backdrop-filter: blur(3px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.56) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(0, 90, 140, 0.10),
-        0 4px 14px rgba(0, 80, 150, 0.18) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.86),
+        inset 0 0 16px rgba(186, 238, 255, 0.14),
+        inset 0 -1px 0 rgba(0, 90, 140, 0.08),
+        0 4px 14px rgba(0, 80, 150, 0.16) !important;
     transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
 [class*="channelTextArea_"]:focus-within {
-    border-color: rgba(120, 215, 255, 0.90) !important;
+    border-color: rgba(120, 215, 255, 0.82) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 0 0 3px rgba(80, 190, 250, 0.30),
-        0 4px 16px rgba(0, 100, 180, 0.22) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 0 16px rgba(186, 238, 255, 0.18),
+        0 0 0 3px rgba(80, 190, 250, 0.26),
+        0 4px 16px rgba(0, 100, 180, 0.20) !important;
 }
 
 /* ============================================================================
@@ -1661,14 +1688,18 @@ code.inline {
 .user-profile-popout,
 .user-profile-modal-v2,
 .user-profile-sidebar {
-    background: linear-gradient(180deg, rgba(250, 254, 255, 0.92) 0%, rgba(230, 247, 255, 0.88) 100%) !important;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0px, rgba(255, 255, 255, 0.12) 1px, rgba(255, 255, 255, 0) 26px),
+        radial-gradient(120% 46% at 12% -8%, rgba(127, 220, 255, 0.26), rgba(127, 220, 255, 0) 62%),
+        linear-gradient(180deg, rgba(250, 254, 255, 0.84) 0%, rgba(230, 247, 255, 0.78) 100%) !important;
     color: var(--text-default) !important;
-    border: 1px solid rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.66) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 12px 34px rgba(0, 70, 120, 0.34) !important;
-    backdrop-filter: blur(4px) saturate(1.25);
-    -webkit-backdrop-filter: blur(4px) saturate(1.25);
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 0 20px rgba(186, 238, 255, 0.14),
+        0 12px 34px rgba(0, 70, 120, 0.32) !important;
+    backdrop-filter: blur(2px) saturate(1.2);
+    -webkit-backdrop-filter: blur(2px) saturate(1.2);
 }
 [class*="outer_P1YEjQ"] [class*="card_"],
 [class*="outer_P1YEjQ"] [class*="orbWallet"],
@@ -1677,14 +1708,15 @@ code.inline {
 [class*="orbWalletPrimaryCard_"],
 [class*="orbWalletBlackFridayCardWrapper_"],
 [class*="orbWalletNitroUpsellCard_"] {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(226, 246, 255, 0.62) 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.80) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(226, 246, 255, 0.58) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.64) !important;
     border-radius: 14px !important;
     color: var(--text-default) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(0, 80, 140, 0.08),
-        0 2px 10px rgba(0, 80, 150, 0.14) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 0 14px rgba(186, 238, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 80, 140, 0.06),
+        0 2px 10px rgba(0, 80, 150, 0.13) !important;
 }
 /* profile action rows (Switch Accounts, Copy User ID, …) */
 [class*="outer_P1YEjQ"] [class*="item_"],

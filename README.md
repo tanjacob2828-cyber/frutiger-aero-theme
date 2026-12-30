@@ -13,7 +13,7 @@ panes, glossy aqua pills, Vista-style buttons and a custom aqua scrollbar.
 - **Photoreal sky** — 184 gradient layers on `#app-mount`: cumulus clusters, cirrus streaks, low sun bloom, low stratus wisps, azure-to-pale horizon gradient.
 - **Animated bubbles** — `#app-mount::after` paints one seamless bubble strip (16 bubbles, `background-size: 100% 50%`, `repeat-y`) that rises one strip height per loop (`aero-bubble-rise`, 36s linear) while swaying ±12px (`aero-bubble-sway`, 11s alternate). Both animations run on the compositor.
 - **Landscape** — 93 layers on `#app-mount::before`: 13 hazy hill ellipses, horizon haze + glow, pushed-out-of-focus sunlit grass, sparse perspective blade texture, 30-bump irregular field crest, feathered meadow base (no hard horizon line).
-- **Glass UI** — deep-frosted glass panes for chat, channel list, server rail and member list; glossy aqua selected-channel pill; Aero buttons; pale-green mention highlight; slim aqua scrollbar; legible headers and readable offline members.
+- **Glass UI** — every pane (chat, channel list, server rail, member list, user panel, header bar, composer) stacks four soft surface layers over a translucent tint: a white specular that dies inside the top few pixels, a diagonal sheen from the upper-left, a cyan bloom under the top edge and a cool foot; 1px glass rim highlights plus a low-alpha inset cyan glow add depth without strong borders or layout shift. Glossy aqua selected-channel pill, Aero buttons, pale-green mention highlight, slim aqua scrollbar, legible headers and readable offline members.
 - **Two variants in one download** — `aero.theme.css` (frosted glass) and `aero-clear.theme.css` (**Clear**: the same theme with all 14 `backdrop-filter`s set to `none`, so the vista shows sharp behind the glass).
 - **Horizon at 57%** of the viewport; the whole scene derives from a single `H` constant in the generator.
 
@@ -46,7 +46,7 @@ Open [`preview.html`](preview.html) in a browser for a mock Discord window (no c
 
 ## Version
 
-`2.8.0` — horizon at 57%, soft feathered seam, lime meadow (`#cff26e → #276f26`), 13 hill ridges, animated rising/swaying bubbles, Clear variant.
+`2.9.0` — glass surface pass: layered specular / sheen / cyan-bloom / foot gradients on every pane, subtle white top-edge reflections, low-alpha inset cyan inner glow, softened borders, readable contrast preserved; horizon at 57%, soft feathered seam, lime meadow (`#cff26e → #276f26`), 13 hill ridges, animated rising/swaying bubbles, Clear variant (all `backdrop-filter`s `none`).
 
 ## License
 
