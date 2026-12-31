@@ -145,6 +145,10 @@
                   border-radius: 999px; font-size: 12px; background: var(--background-floating); color: var(--text-muted);
                   box-shadow: 0 4px 16px rgba(0,60,110,.25); }
 </style>
+<style>
+  /* MOCK-ONLY z-lift: real Discord app containers are positioned above the theme backdrop; give the mock the same layer order */
+  #app-mount > * { position: relative; z-index: 1; }
+</style>
 </head>
 <body>
 <div id="app-mount">

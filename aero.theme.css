@@ -1,7 +1,7 @@
 /**
  * @name Frutiger Aero
  * @author V
- * @version 2.10.0
+ * @version 2.11.0
  * @description Glass, sky, hills, luminous grass and drifting bubbles — Vista-era Aero on Discord.
  * @website https://vencord.dev
  */
@@ -253,9 +253,9 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
 }
 
 /* ============================================================================
-   PHOTO LANDSCAPE (v2.8) — #app-mount::before paints a realistic daylight vista:
+   PHOTO LANDSCAPE (v2.11) — #app-mount::before paints a realistic daylight vista:
    haze-softened hill ranges behind the horizon, a bright lime meadow with a soft
-   lime glow, sweeping light bands, faint grass texture, bokeh highlights and
+   lime glow, sweeping light bands, bokeh highlights and
    out-of-focus foreground. Every tile is a pure CSS gradient; coordinates are
    viewport percentages tuned for 16:9. The meadow base starts at 57% — shift
    the H constant in the generator to move the horizon.
@@ -314,8 +314,6 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
         radial-gradient(ellipse 6.24% 3.11% at 80.08% 65.18%, rgba(224,248,150,0.13) 0%, rgba(224,248,150,0.07) 50%, rgba(224,248,150,0) 80%),
         radial-gradient(ellipse 8.66% 4.31% at 81.65% 64.26%, rgba(224,248,150,0.15) 0%, rgba(224,248,150,0.08) 50%, rgba(224,248,150,0) 80%),
         radial-gradient(ellipse 10.81% 5.38% at 70.58% 93.56%, rgba(224,248,150,0.18) 0%, rgba(224,248,150,0.1) 50%, rgba(224,248,150,0) 80%),
-        repeating-linear-gradient(89deg, rgba(248,255,196,0.022) 0 1px, rgba(248,255,196,0) 1px 4px, rgba(30,92,26,0.022) 4px 5px, rgba(30,92,26,0) 5px 8px),
-        repeating-linear-gradient(89deg, rgba(248,255,196,0.028) 0 1px, rgba(248,255,196,0) 1px 7px, rgba(30,92,26,0.028) 7px 8px, rgba(30,92,26,0) 8px 14px),
         radial-gradient(ellipse 4.46% 1.03% at 2.1% 57.35%, rgba(208,240,145,0.64) 0%, rgba(200,236,132,0.56) 62%, rgba(192,230,126,0.27) 84%, rgba(186,226,120,0) 100%),
         radial-gradient(ellipse 7.33% 1.08% at 5.79% 57.35%, rgba(208,240,145,0.68) 0%, rgba(200,236,132,0.6) 62%, rgba(192,230,126,0.29) 84%, rgba(186,226,120,0) 100%),
         radial-gradient(ellipse 4.78% 0.56% at 7.22% 57.35%, rgba(208,240,145,0.47) 0%, rgba(200,236,132,0.42) 62%, rgba(192,230,126,0.2) 84%, rgba(186,226,120,0) 100%),
@@ -408,8 +406,6 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
         100% 100%,
         100% 100%,
         100% 100%,
-        100% 14%,
-        100% 22%,
         100% 100%,
         100% 100%,
         100% 100%,
@@ -502,8 +498,6 @@ radial-gradient(ellipse 23.49% 3.55% at 34.91% 52.19%, rgba(255,255,255,0.15) 0%
         0% 0%,
         0% 0%,
         0% 0%,
-        0% 68.6%,
-        0% 102.56%,
         0% 0%,
         0% 0%,
         0% 0%,
