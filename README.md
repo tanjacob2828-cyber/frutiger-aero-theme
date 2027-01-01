@@ -4,8 +4,9 @@ A Frutiger Aero / Windows Vista–era theme for Discord: a photoreal daylight vi
 painted entirely in CSS gradients (sky, cumulus banks, cirrus, low sun bloom, haze-softened
 hill ranges, a luminous lime meadow, drifting bubbles) behind deep-frosted glass panes,
 glossy aqua pills, Vista-style buttons and a custom aqua scrollbar — plus a **Clear**
-variant that swaps the CSS vista for a real Frutiger Aero wallpaper (sun rays, soap
-bubbles, dandelion seeds, sunlit meadow) embedded straight into the stylesheet.
+variant that swaps the CSS vista for a rendered Frutiger Aero meadow wallpaper (glowing
+low sun, soap bubbles, white daisies, lush grass rolling into smooth green hills)
+embedded straight into the stylesheet.
 
 ![preview](preview.png)
 
@@ -15,7 +16,7 @@ bubbles, dandelion seeds, sunlit meadow) embedded straight into the stylesheet.
 - **Photoreal sky** — 184 gradient layers on `#app-mount`: cumulus clusters, cirrus streaks, low sun bloom, low stratus wisps, azure-to-pale horizon gradient.
 - **Animated bubbles** — `#app-mount::after` paints one seamless bubble strip (16 bubbles, `background-size: 100% 50%`, `repeat-y`) that rises one strip height per loop (`aero-bubble-rise`, 36s linear) while swaying ±12px (`aero-bubble-sway`, 11s alternate). Both animations run on the compositor.
 - **Frosted landscape** — 91 layers on `#app-mount::before`: 13 hazy hill ellipses, horizon haze + glow, pushed-out-of-focus sunlit grass, 30-bump irregular field crest, feathered meadow base (no hard horizon line), bokeh highlights and soft light sweeps. No grass-stripe texture — the meadow is smooth.
-- **Clear backdrop is a real photo-style wallpaper** — `aero-clear.theme.css` paints a 2560×1440 WebP of a Frutiger Aero meadow (azure sky, sun rays, glossy soap bubbles, dandelions, sunlit grass) on `#app-mount::before`, embedded as a `data:` URI (base64, line-wrapped with CSS continuations). No network request, so Discord's `img-src` CSP whitelist is satisfied with no Vencord CSP rule and no external host. The animated bubble strip still drifts over it.
+- **Clear backdrop is a Blender-rendered Frutiger Aero meadow** — `aero-clear.theme.css` paints a 2560×1440 WebP (Cycles path-traced: azure sky with a glowing low sun, iridescent soap bubbles, white daisies dotted through 700k+ grass blades, smooth teal-green hills) on `#app-mount::before`, embedded as a `data:` URI (base64, line-wrapped with CSS continuations). No network request, so Discord's `img-src` CSP whitelist is satisfied with no Vencord CSP rule and no external host. The animated bubble strip still drifts over it.
 - **Glass UI** — every pane (chat, channel list, server rail, member list, user panel, header bar, composer) stacks four soft surface layers over a translucent tint: a white specular that dies inside the top few pixels, a diagonal sheen from the upper-left, a cyan bloom under the top edge and a cool foot; 1px glass rim highlights plus a low-alpha inset cyan glow add depth without strong borders or layout shift. Glossy aqua selected-channel pill, Aero buttons, pale-green mention highlight, slim aqua scrollbar, legible headers and readable offline members.
 - **Two variants in one download** — `aero.theme.css` (frosted glass) and `aero-clear.theme.css` (**Clear**: all 14 `backdrop-filter`s set to `none`, `--aero-blur: 0px`, and `#app-mount::before` carries the embedded wallpaper in place of the CSS vista).
 - **Horizon at 57%** of the viewport for the frosted vista; the whole scene derives from a single `H` constant in the generator.
@@ -50,13 +51,16 @@ Open [`preview.html`](preview.html) in a browser for a mock Discord window (no c
 
 ## Version
 
-`2.11.0` — Clear variant now uses an embedded **Frutiger Aero photo-style wallpaper** (2560×1440 WebP, `data:` URI) instead of the CSS sharp-focus vista; the sharp blade-row stripes, bokeh and haze washes are gone from Clear. Frosted variant keeps the v2.9.0 glass surface and v2.8.0 vista but loses the faint grass-stripe texture tiles (93 → 91 layers) so the meadow reads smooth. Animated bubbles (v2.8.0) still drift over both.
+`2.12.0` — Clear variant gets a new **Blender-rendered Frutiger Aero meadow** wallpaper (2560×1440 WebP, `data:` URI): procedural Cycles render with a bright azure gradient sky, glowing low sun, iridescent soap bubbles, white daisies in a dense grass meadow and smooth rolling hills. Frosted variant is unchanged in look, version bumped to match.
+
+`2.11.0` — Clear variant moved from the CSS sharp-focus vista to an embedded Frutiger Aero wallpaper (2560×1440 WebP, `data:` URI); the sharp blade-row stripes, bokeh and haze washes were gone from Clear. Frosted variant kept the v2.9.0 glass surface and v2.8.0 vista but lost the faint grass-stripe texture tiles (93 → 91 layers) so the meadow reads smooth. Animated bubbles (v2.8.0) still drift over both.
 
 `2.10.0` — Clear had a sharp-focus CSS vista (hard ridges, crisp blade rows). Superseded.
 
 ## Credits
 
-- Clear wallpaper: **LightGames.org** — "Frutiger Aero wallpapers" (51 wallpapers, MIT license; https://lightgames.org/frutiger-aero-wallpapers/). Downscaled to 2560×1440 WebP and embedded in `aero-clear.theme.css`.
+- Clear wallpaper (v2.12.0): rendered in **Blender 4.5** (Cycles, CPU) from a procedural scene — grass blades, daisies, hills, soap bubbles and a gradient sky world — output 2560×1440 WebP, embedded in `aero-clear.theme.css`. Original work, MIT.
+- Earlier Clear wallpaper (v2.11.0): **LightGames.org** — "Frutiger Aero wallpapers" (MIT license; https://lightgames.org/frutiger-aero-wallpapers/). Superseded.
 - Theme CSS: original work, MIT.
 
 ## License
